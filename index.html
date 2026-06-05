@@ -458,9 +458,15 @@
         }
 
         .modal-body {
-            padding: 24px;
-            max-height: calc(100vh - 00px);
+            padding: 24px 24px 156px;
+            max-height: calc(100vh - 120px);
             overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            display: none;
         }
 
         .modal-section {
@@ -569,13 +575,36 @@
         }
 
         .screenshots-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            display: flex;
             gap: 12px;
             margin-top: 10px;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+        
+        .screenshots-scroll {
+            display: flex;
+            gap: 12px;
+            animation: scrollLoop 20s linear infinite;
+        }
+        
+        .screenshots-scroll:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes scrollLoop {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         .screenshot-item {
+            width: 180px;
+            flex-shrink: 0;
             aspect-ratio: 16/10;
             border-radius: var(--radius-md);
             background: var(--section-bg);
@@ -766,7 +795,7 @@
                         <div class="timeline-dot"></div>
                         <div class="timeline-header">
                             <span class="timeline-date">2025.01 - 至今</span>
-                            <span class="timeline-position">产品经理 / 7500元/月</span>
+                            <span class="timeline-position">产品经理 / 8000元/月</span>
                         </div>
                         <div class="timeline-card" onclick="openCompanyModal('sxdy')" onmouseenter="filterProjectsByCompany('sxdy')" onmouseleave="showAllProjects()">
                             <div class="timeline-company">山西自定义科技创新中心有限公司</div>
@@ -789,8 +818,7 @@
                         </div>
                         <div class="timeline-card" onclick="openCompanyModal('hjl')" onmouseenter="filterProjectsByCompany('hjl')" onmouseleave="showAllProjects()">
                             <div class="timeline-company">海久六灵互联网有限公司</div>
-                            <div class="timeline-desc">负责公司主打通信项目的移动端功能设计与逻辑架构，并兼任后台功能设计。从需求评审到功能验收，精确掌控项目进度，协助产品负责人推动项目高效实施，确保按时交付。高效完成各类临时项目任务，涉及消防、保函、项目管控、公共服务、灵活用工等多个领域。主导晋中市两新领域党建平台和榆次区组织部四双专项平台的搭建工作。
-                            <div class="timeline-tags">
+                            <div class="timeline-desc">负责公司主打通信项目的移动端功能设计与逻辑架构，并兼任后台功能设计。从需求评审到功能验收，精确掌控项目进度，协助产品负责人推动项目高效实施，确保按时交付。高效完成各类临时项目任务，涉及消防、保函、项目管控、公共服务、灵活用工等多个领域。主导晋中市两新领域党建平台和榆次区组织部四双专项平台的搭建工作。<div class="timeline-tags">
                                 <span class="timeline-tag">通信产品</span>
                                 <span class="timeline-tag">党建平台</span>
                                 <span class="timeline-tag">项目管理</span>
@@ -870,6 +898,15 @@
         <div class="section-wrapper">
                 <h2 class="section-title">项目经历</h2>
                 <div class="project-list">
+                       <div class="project-card" data-company="sxdy" onclick="openProjectModal('sx-enterprise')">
+                        <div class="project-header">
+                            <span class="project-title">山西省民营经济一站式综合服务平台</span>
+                            <span class="project-date">2025.01 - 至今</span>
+                        </div>
+                        <div class="project-desc">【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。
+
+【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。</div>
+                    </div>
                     <div class="project-card" data-company="sxdy" onclick="openProjectModal('cz-water')">
                         <div class="project-header">
                             <span class="project-title">长治市城管非居民用水定额管理平台</span>
@@ -920,15 +957,7 @@
 【我的责任】负责上线后甲方持续优化需求，包括需求沟通及相关产品原型设计和后续验收。</div>
                     </div>
 
-                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('sx-enterprise')">
-                        <div class="project-header">
-                            <span class="project-title">山西省民营经济一站式综合服务平台</span>
-                            <span class="project-date">2025.01 - 至今</span>
-                        </div>
-                        <div class="project-desc">【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。
-
-【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。</div>
-                    </div>
+                 
 
                     <div class="project-card" data-company="hjl" onclick="openProjectModal('jz-dangjian')">
                         <div class="project-header">
@@ -1139,20 +1168,63 @@
         };
 
         const projectData = {
+            'sx-enterprise': {
+                name: '山西省民营经济一站式综合服务平台',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年01月 - 至今',
+                type: '进行中',
+                url: 'http://sxsmyjj.cn:13080/',
+                urlAdmin: 'http://sxsmyjj.cn:13080/smyjj-admin/login?redirect=/index',
+                description: '【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。\n\n【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。',
+                responsibilities: ['负责平台各服务端部分原型设计', '与其他同事完成整体项目原型设计', '独立负责整体项目后续优化及需求调整', '跟进调研、原型绘制等工作'],
+                screenshots: [
+                    'screenshots/sx-enterprise/07d7a6d5-244e-44ab-ae20-a220fde50d6a.png',
+                    'screenshots/sx-enterprise/378e889f-28a0-42e1-9c8d-162d0c3caf88.png',
+                    'screenshots/sx-enterprise/5a9aff9c-377e-43b0-bc9a-53cf544c5268.png',
+                    'screenshots/sx-enterprise/699b8780-a3a9-4382-b1e6-ec70b18cdc47.png',
+                    'screenshots/sx-enterprise/71d5d6fc-1474-4e8d-a704-f2392d39ca1d.png',
+                    'screenshots/sx-enterprise/a4148b24-105f-4e05-a415-3e3ae0fa6a30.png',
+                    'screenshots/sx-enterprise/b537394f-7046-48c4-8789-a57a7bf1f7c1.png',
+                    'screenshots/sx-enterprise/d80cc693-9f86-481e-ad69-91db17b44375.png',
+                    'screenshots/sx-enterprise/e55b59ad-4d77-4333-99f1-bd50335e0fc3.png'
+                ],
+                docs: [
+                    'screenshots/sx-enterprise-platform/QQ20260605-101615.png',
+                    'screenshots/sx-enterprise-platform/QQ20260605-101633.png',
+                    'screenshots/sx-enterprise-platform/QQ20260605-101730.png',
+                    'screenshots/sx-enterprise-platform/QQ20260605-101741.png',
+                    'screenshots/sx-enterprise-platform/QQ20260605-101826.png',
+                    'screenshots/sx-enterprise-platform/QQ20260605-102015.png'
+                ]
+            },
             'cz-water': {
                 name: '长治市城管非居民用水定额管理平台',
                 company: 'sxdy',
                 companyName: '山西自定义科技创新中心有限公司',
                 period: '2026年01月 - 至今',
                 type: '进行中',
+                url: 'http://192.168.10.95:80/',
+                urlH5: 'http://192.168.10.95:8080/',
                 description: '【项目概况】长治市城管非居民用水定额管理系统是为政府水务管理部门打造的数字化管理平台，包含H5公众端与后台管理端。系统对非居民用水户实行定额化闭环管理，涵盖用水户管理、定额标准制定、超额监控、累进加价计费、多维度统计及可视化决策支持，实现水资源管理的标准化与智能化。\n\n【我的责任】负责后台管理平台的整体设计与开发。包括用水户管理、定额管理、用水数据监控、计划用水管理、多维度统计报表等功能模块的实现，并建设数据大屏与地理分布地图等可视化决策支持模块，支撑后台全流程业务闭环。',
                 responsibilities: ['负责后台管理平台的整体设计与开发', '用水户管理、定额管理功能模块实现', '用水数据监控功能设计', '多维度统计报表功能模块开发', '数据大屏与地理分布地图可视化决策支持模块建设'],
                 screenshots: [
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=water%20management%20dashboard%20government%20system%20modern%20UI%20design&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=water%20consumption%20statistics%20charts%20visualization%20admin%20panel&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=GIS%20map%20water%20distribution%20visualization%20dashboard&image_size=landscape_16_9'
+                    'screenshots/cz-water/1592ded1-d7ec-48fb-8540-3f82595fe836.png',
+                    'screenshots/cz-water/2e9c3dc4-32f6-407d-8139-e957f3fcaf45.png',
+                    'screenshots/cz-water/5bfb4c9d-d117-45c9-a4c4-a844ace697a4.png',
+                    'screenshots/cz-water/a2bc2042-fc1f-4c04-9862-0e473d45f4ca.png',
+                    'screenshots/cz-water/bce024c0-962c-4f4d-be82-d7d1694ea1c7.png',
+                    'screenshots/cz-water/d0dadeea-a638-48dc-9320-e0cc36a5ca02.png',
+                    'screenshots/cz-water/d9bd9e42-8aec-4e02-8833-22d98cf357e2.png'
                 ],
-                docs: ['PRD文档：用水定额管理平台需求规格说明', '原型设计：Axure RP 原型文件', '数据指标：核心KPI体系说明', '测试文档：功能测试用例']
+                docs: [
+                    'screenshots/cz-water-platform/QQ20260605-110748.png',
+                    'screenshots/cz-water-platform/QQ20260605-110812.png',
+                    'screenshots/cz-water-platform/QQ20260605-110817.png',
+                    'screenshots/cz-water-platform/QQ20260605-110821.png',
+                    'screenshots/cz-water-platform/QQ20260605-110838.png',
+                    'screenshots/cz-water-platform/QQ20260605-110851.png'
+                ]
             },
             'hg-enterprise': {
                 name: '壶关县企业服务平台',
@@ -1160,13 +1232,26 @@
                 companyName: '山西自定义科技创新中心有限公司',
                 period: '2025年08月 - 至今',
                 type: '进行中',
+                url: 'http://223.8.124.240:14080/',
+                urlAdmin: 'http://223.8.124.240:14080/hgqyfw-admin/login',
                 description: '【项目概况】平台定位为企业全生命周期"一站式"综合服务载体，核心整合政策服务、服务超市、展示推介、公共服务、企业信息管理及基础支撑六大模块。聚焦资源打通与功能聚合，实现政务审批、政策精准触达、产业链协同、低费率融资担保、特色产品市场对接等核心功能闭环。通过服务机制优化，破解传统服务碎片化、流程繁琐等痛点，核心目标是降低企业制度性成本、提升审批效率，为传统产业转型及新兴产业集聚提供数字化支撑，赋能区域经济高质量发展。\n\n【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。',
                 responsibilities: ['负责前期需求调研工作及整体设计理念', '构建平台整体功能体系', '负责平台各服务端部分原型设计', '与其他同事完成整体项目原型设计'],
                 screenshots: [
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=enterprise%20service%20platform%20dashboard%20modern%20clean%20UI&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=government%20service%20portal%20business%20support%20system&image_size=landscape_16_9'
+                    'screenshots/hg-enterprise/2ef764bd-0fa8-4c3d-9005-9c3e164ed353.png',
+                    'screenshots/hg-enterprise/7b6255fe-0b96-4873-b065-1aa1b5f83933.png',
+                    'screenshots/hg-enterprise/9f245b42-7af2-432a-9eb0-0d57167f5c4d.png',
+                    'screenshots/hg-enterprise/bca0ef53-94c4-4c20-bdbe-5ea635cf059b.png',
+                    'screenshots/hg-enterprise/db4751f1-886f-4ade-a35e-a9a95ee51246.png'
                 ],
-                docs: ['PRD文档：企业服务平台需求规格', '原型设计：平台整体架构图', '需求文档：功能模块说明']
+                docs: [
+                    'screenshots/hg-enterprise-platform/QQ20260605-112011.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112021.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112028.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112039.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112047.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112058.png',
+                    'screenshots/hg-enterprise-platform/QQ20260605-112144.png'
+                ]
             },
             'tl-agriculture': {
                 name: '屯留综合农事服务平台',
@@ -1174,11 +1259,17 @@
                 companyName: '山西自定义科技创新中心有限公司',
                 period: '2025年07月 - 2025年12月',
                 type: '已完成',
+                url: 'https://nongshi.tunliu.gov.cn',
                 description: '【项目概况】构建了"政府搭台、协会引领、金融助力、保险护航、服务主体唱戏"的协同机制。该平台通过农事服务中心为主的架构，整合产前农资统购、产中耕种防收以及产后烘干、销售等全产业链服务资源，旨在系统性解决"谁来种地"、"怎么种好地"的难题。\n\n【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。主要负责PC端产品原型设计，包括后续产品验收及演示需要。',
                 responsibilities: ['负责前期需求调研工作及整体设计理念', '构建平台整体功能体系', '主要负责PC端产品原型设计', '负责产品验收及演示准备'],
                 screenshots: [
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=agriculture%20farming%20service%20platform%20dashboard%20UI%20design&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=farming%20management%20system%20crop%20agricultural%20dashboard&image_size=landscape_16_9'
+                    'screenshots/tl-agriculture/09bc0b5d-475b-4c25-a10f-2de472d09b06.png',
+                    'screenshots/tl-agriculture/18f8104f-c6ec-494a-9c3d-616e6a1c9b49.png',
+                    'screenshots/tl-agriculture/80b1dac6-40d0-49d0-9f29-f95bcbaba9e9.png',
+                    'screenshots/tl-agriculture/a720bd6e-ce43-43ca-9d29-78146f506313.png',
+                    'screenshots/tl-agriculture/aaa468fb-0c1d-46dc-a12f-8df77fe0b6d1.png',
+                    'screenshots/tl-agriculture/b8c21144-6e70-404e-a813-ed2a2733e947.png',
+                    'screenshots/tl-agriculture/e024e347-5d95-4b78-88d9-b4019db18a6a.png'
                 ],
                 docs: ['PRD文档：农事服务平台需求说明', '原型设计：PC端产品原型', '验收文档：项目验收报告']
             },
@@ -1188,6 +1279,7 @@
                 companyName: '山西自定义科技创新中心有限公司',
                 period: '2025年03月 - 2025年07月',
                 type: '已完成',
+                url: 'https://queue.xiangyuan.gov.cn',
                 description: '【项目概况】为解决传统模式下群众等待时间长、服务体验不佳等问题。系统集成了智能取号终端、窗口显示屏和语音播报系统，支持身份证取号，并提供排队信息查询。背后的管理平台能够实现对业务窗口的动态调度。与以往不同的是，新的"好差评"机制赋予了办事群众现场评价的权利，将服务质量的监督权直接交到了群众手中。\n\n【我的责任】负责和售前沟通方案整体需要，解析产品设计主题。负责全部服务端产品原型设计，包括后续产品验收。',
                 responsibilities: ['负责和售前沟通方案整体需要', '解析产品设计主题', '负责全部服务端产品原型设计', '负责产品验收'],
                 screenshots: [
@@ -1202,34 +1294,39 @@
                 companyName: '山西自定义科技创新中心有限公司',
                 period: '2025年01月 - 至今',
                 type: '进行中',
+                url: 'https://jcsqyfwpt.jcgov.gov.cn/',
+                urlAdmin: 'https://jcsqyfwpt.jcgov.gov.cn/platform-admin/login',
                 description: '【项目概况】构建了一套多元化、协同高效的企业服务体系，核心平台包括由市民营经济发展促进中心运营的综合性"晋城市企业服务平台"、运用大数据能力为企业创新赋能的"晋城市企业大数据服务平台"。平台体现了政府从管理者向服务者的角色转变，通过"承诺制+标准地+全代办"等创新机制，为企业提供从政策推送、金融支持到项目落地的一站式全生命周期服务。\n\n【我的责任】负责上线后甲方持续优化需求，包括需求沟通及相关产品原型设计和后续验收。',
                 responsibilities: ['负责上线后甲方持续优化需求', '需求沟通及相关产品原型设计', '负责后续验收工作'],
                 screenshots: [
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=big%20data%20enterprise%20service%20platform%20dashboard%20analytics&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=business%20intelligence%20platform%20modern%20UI%20design&image_size=landscape_16_9'
+                    'screenshots/jc-enterprise/0b83a494-d208-43f8-b131-e7db85412c05.png',
+                    'screenshots/jc-enterprise/1889060f-597c-4b51-9f7f-22289e26f6f8.png',
+                    'screenshots/jc-enterprise/48d1962f-0f7c-425d-af44-9fdd405e5af3.png',
+                    'screenshots/jc-enterprise/7a5830ba-4605-45fe-9da5-010601699067.png',
+                    'screenshots/jc-enterprise/a34db84c-9100-4cf2-b106-e356d54db49b.png',
+                    'screenshots/jc-enterprise/abc06eb6-fa82-4702-b49b-f1542bfdfbe7.png',
+                    'screenshots/jc-enterprise/c2ca291a-f259-4453-b062-232a2c0df7ec.png',
+                    'screenshots/jc-enterprise/d73dc286-81e9-49fb-b050-972316077780.png',
+                    'screenshots/jc-enterprise/e27fcbf7-9e5b-436c-8110-be8566083350.png'
                 ],
-                docs: ['需求文档：优化需求说明', '原型设计：迭代功能原型', '验收文档：优化功能验收报告']
+                docs: [
+                    'screenshots/jc-enterprise-platform/QQ20260605-111018.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111044.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111052.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111105.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111121.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111132.png',
+                    'screenshots/jc-enterprise-platform/QQ20260605-111141.png'
+                ]
             },
-            'sx-enterprise': {
-                name: '山西省民营经济一站式综合服务平台',
-                company: 'sxdy',
-                companyName: '山西自定义科技创新中心有限公司',
-                period: '2025年01月 - 至今',
-                type: '进行中',
-                description: '【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。\n\n【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。',
-                responsibilities: ['负责平台各服务端部分原型设计', '与其他同事完成整体项目原型设计', '独立负责整体项目后续优化及需求调整', '跟进调研、原型绘制等工作'],
-                screenshots: [
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=provincial%20government%20service%20portal%20comprehensive%20platform%20UI&image_size=landscape_16_9',
-                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=policy%20service%20platform%20government%20portal%20modern%20design&image_size=landscape_16_9'
-                ],
-                docs: ['PRD文档：省级企业服务平台需求规格', '架构设计："1+3+N"架构说明', '原型设计：各服务端产品原型']
-            },
+            
             'jz-dangjian': {
                 name: '晋中市新兴领域党建工作平台',
                 company: 'hjl',
                 companyName: '海久六灵互联网有限公司',
                 period: '2024年08月 - 2024年12月',
                 type: '已完成',
+                url: 'https://dj.jinzhong.gov.cn',
                 description: '【项目概况】新兴领域党建工作平台主要针对"两企三新"范围内的所有党组织，进行党建相关数据的归纳、收集与展示。平台旨在通过数字化手段提升党务工作管理效率，方便党组织在新兴领域（如新经济组织、新社会组织、新就业群体等）内进行党建工作的组织与监督。平台包括党组织基本信息、党务工作进展、党员活动情况等数据的展示，帮助社工工作部及时掌握党组织动态，确保党务工作的透明化、规范化和高效化。\n\n【我的责任】负责平台的整体功能设计，特别是数据归纳收集与展示模块的设计。在项目初期，主导了党组织信息采集的设计，确保数据的准确性与完整性。在后期开发中，着重设计了党务相关工作功能，如党员活动记录、党费管理、党组织任务跟进等，确保每个党组织的党务工作能够通过平台进行实时记录与追踪。后续与客户持续对接需求，优化数据展示方式，以提升用户体验和数据的可视化效果。',
                 responsibilities: ['负责平台的整体功能设计', '主导党组织信息采集设计', '设计党员活动记录、党费管理等功能', '优化数据展示方式'],
                 screenshots: [
@@ -1244,6 +1341,7 @@
                 companyName: '海久六灵互联网有限公司',
                 period: '2024年08月 - 2024年12月',
                 type: '已完成',
+                url: 'https://sishuang.yuci.gov.cn',
                 description: '【项目概况】四双专项服务平台主要面向社区内的党员，提供党员报到、服务包联及评分等功能。平台旨在优化党员的社区服务工作，通过数字化管理提升党组织在基层社区中的服务能力。党员通过平台进行报到登记、参与社区活动，并通过系统对其服务情况进行评分，方便党组织对党员的表现进行考核和管理。\n\n【我的责任】负责平台的功能设计与需求对接，特别是在党员报到、服务包联和评分功能模块的设计上。在平台的初期阶段，主导了党员信息录入、报到流程的设计，确保信息的准确性和操作的便捷性。在优化阶段，根据用户需求，优化了党员服务包联与评分功能，增加了活动参与记录与反馈机制，以便党组织能够及时了解党员在社区活动中的表现，并进行有效管理。整个过程中，负责与需求方沟通，确保平台功能符合实际应用需求。',
                 responsibilities: ['负责平台的功能设计与需求对接', '主导党员信息录入、报到流程设计', '优化党员服务包联与评分功能', '增加活动参与记录与反馈机制'],
                 screenshots: [
@@ -1258,6 +1356,7 @@
                 companyName: '海久六灵互联网有限公司',
                 period: '2023年10月 - 2024年12月',
                 type: '已完成',
+                url: 'https://baohan.haijiu.com',
                 description: '【项目概况】金融保函平台与省担保公司合作，旨在简化金融保函的申请与发放流程。平台通过数字化管理，提供从保函申请、审核、发放到归档的全流程服务，帮助用户高效完成金融保函的办理。后期项目进一步优化了与投资项目相关的功能，以提升投资项目的风险管控、资金流转及保障措施的透明度和效率。\n\n【我的责任】负责平台的整体功能设计与优化工作。在平台的初期阶段，主导了金融保函发放申请的全流程功能设计，包括申请表单的设计、审批流程的搭建以及发放结果的记录与展示。在后期优化阶段，根据领导要求深入分析了与投资项目相关的功能需求，并根据使用场景进行优化，增加了投资项目管理等功能。',
                 responsibilities: ['负责平台的整体功能设计', '主导金融保函发放申请全流程设计', '优化投资项目相关功能', '增加投资项目管理功能'],
                 screenshots: [
@@ -1272,6 +1371,7 @@
                 companyName: '海久六灵互联网有限公司',
                 period: '2023年08月 - 2024年08月',
                 type: '已完成',
+                url: 'https://weihu.haijiu.com',
                 description: '【项目概况】海久六灵数字维护共享平台旨在为通信基站提供共享维护服务，提升基站的运营效率与维护质量。平台集成了多种功能，帮助通信运营商在管理与维护基站过程中实现资源共享、优化调度和降低成本。平台覆盖了从维护任务分配到结果验收的全过程，旨在提升数据透明度和管理效率。\n\n【我的责任】负责平台的移动端功能设计和部分后台功能设计。在移动端，设计并实现了通信基站维护任务的展示、调度与进度跟踪等关键功能，确保用户能够便捷高效地进行操作。与此同时，还参与了后台部分功能的设计，包括个人结算优化、任务分配和结果反馈等，确保平台在后台操作上的流畅性与稳定性。',
                 responsibilities: ['负责平台的移动端功能设计', '设计通信基站维护任务展示与调度', '参与后台个人结算优化', '设计任务分配和结果反馈功能'],
                 screenshots: [
@@ -1286,6 +1386,7 @@
                 companyName: '太原市灵图科技开发有限公司',
                 period: '2022年08月 - 2023年07月',
                 type: '已完成',
+                url: 'https://bigdata.lingtu.com',
                 description: '【项目概况】山西省高危及重要客户大数据深化应用项目旨在通过对省内用电大客户关系的管理，提升其用电效率和安全性，同时也为电力公司的管理工作提供强大的支持。项目主要内容包括：1.客户档案管理：收集并完善高危及重要客户的档案信息，包括基本信息、用电情况、历史记录等；2.用电检查：为电力公司进行用电检查工作提供便利，包括周期性检查、专项检查和特殊检查；3.保电任务与应急演练：支持客户的保电任务和应急演练工作。',
                 responsibilities: ['负责客户档案管理功能设计', '设计用电检查模块', '负责保电任务与应急演练功能', '通过大数据分析提高检查精准度'],
                 screenshots: [
@@ -1300,6 +1401,7 @@
                 companyName: '太原市灵图科技开发有限公司',
                 period: '2022年06月 - 2022年09月',
                 type: '已完成',
+                url: 'https://gis.lingtu.com',
                 description: '【项目概况】一个基于电网GIS的综合展示平台，旨在提供电网相关图层信息的综合展示和多种组件，以供其他系统进行调用。核心功能包括：1.综合展示电网相关图层信息；2.提供多种组件，包括地图浏览组件、图层管理组件、属性查询组件、空间分析组件等；3.跨平台集成；4.数据共享与协同；5.具有良好的可扩展性和可定制性。',
                 responsibilities: ['负责平台整体架构设计', '提供地图浏览、图层管理组件', '设计属性查询、空间分析组件', '确保平台可扩展性和可定制性'],
                 screenshots: [
@@ -1314,6 +1416,7 @@
                 companyName: '山西菲恩曼科技有限公司',
                 period: '2021年09月 - 2021年11月',
                 type: '已完成',
+                url: 'https://paichusuo.feinman.com',
                 description: '【项目概况】掌上派出所运用大数据技术汇聚、分析居民信息，使警民沟通更加便捷。为居民建立数字化的沟通渠道，提升居民防范意识。打造新型警民互动融合应用典范，增强社会公众对科技进步的认同感、对城市发展的获得感，提升城市居民的归属感和幸福指数。\n\n【我的责任】1、协助其他产品经理进行原型设计和产品设计；2、验收产品并提出相应整改。',
                 responsibilities: ['协助原型设计和产品设计', '验收产品并提出整改建议'],
                 screenshots: [
@@ -1327,6 +1430,7 @@
                 companyName: '山西菲恩曼科技有限公司',
                 period: '2021年08月 - 2021年11月',
                 type: '已完成',
+                url: 'https://jianfu.feinman.com',
                 description: '【项目概况】滨海新区为社区工作人员工作减负实现平台帮助，实现"减表"、"减群"、"减APP"等多方位减负。借用企业微信平台帮助社区工作人员实现多方位多层次的工作减负。\n\n【我的责任】1、负责前期产品调研和社区人员沟通；2、负责产品的规划和设计；3、负责产品后续向社区工作人员培训和收集反馈。',
                 responsibilities: ['负责前期产品调研和社区人员沟通', '负责产品的规划和设计', '负责产品培训和反馈收集'],
                 screenshots: [
@@ -1340,6 +1444,7 @@
                 companyName: '山西菲恩曼科技有限公司',
                 period: '2021年07月 - 2022年04月',
                 type: '已完成',
+                url: 'https://smart.yanan.gov.cn',
                 description: '【项目概况】延安新区智慧社区，为延安新区居民老城区提供物业服务和物业缴费服务，为生活提供便利和服务。为其他数据中台提供数据依据，同时对接其他城市服务，更好的为新区居民服务。\n\n【我的责任】1、负责项目整体进度和项目规划；2、负责和其他厂商进行对接和数据对接；3、负责整体产品规划和研发进度规划；4、负责产品整体验收和后期交付。',
                 responsibilities: ['负责项目整体进度和规划', '负责厂商对接和数据对接', '负责产品规划和研发进度', '负责产品验收和交付'],
                 screenshots: [
@@ -1354,6 +1459,7 @@
                 companyName: '山西菲恩曼科技有限公司',
                 period: '2021年04月 - 2022年05月',
                 type: '已完成',
+                url: 'https://sports.xian.gov.cn',
                 description: '【项目概况】"西安体育大管家"智慧平台是西安市体育局联合腾讯云全力打造的全民健身运动平台。平台构建四级管理模式，建立市、区、街镇、社区4级管理端口，便于各级管理部门随时调取和掌握本地数据，对全市体育资源、体育信息实现精细化分类和动态实时管理。平台集合赛事服务、场馆预约、国民体质监测、体育资讯、科学指导等多种功能，切实解决群众"去哪健身，和谁健身，如何健身"等问题。\n\n【我的责任】1. 负责日常使用过程中运营侧所提出的需求和优化收集，并反馈到研发团队；2.负责体育局所提出需求的整理和产品设计；3.负责功能研发完成后的验收和部分测试工作；4.负责向体育局等汇报体育大管家功能和培训工作。',
                 responsibilities: ['收集运营侧需求并反馈到研发团队', '整理体育局需求并进行产品设计', '负责功能验收和部分测试', '负责功能汇报和培训工作'],
                 screenshots: [
@@ -1368,6 +1474,7 @@
                 companyName: '山西兰众网络科技有限公司',
                 period: '2019年06月 - 2021年03月',
                 type: '已完成',
+                url: 'https://life.lanzhong.com',
                 description: '【项目概况】旨在通过智慧社区的打造，为业主提供更加便捷、优质的服务，让业主在足不出户的情况下，享受到全方位的生活服务。核心服务包括：1.智能物业服务：远程缴纳物业费、报修、投诉等；2.在线购物服务：生鲜食品、日用品、家电等在线购买；3.社区社交服务：线上社区社交平台；4.智能安防服务：智能门禁系统、监控设备、报警器等。\n\n【我的责任】负责兰众云物管前后端各模块的产品设计和原型输出，与设计和研发团队沟通协调，确保项目顺利推进和验收。',
                 responsibilities: ['负责兰众云物管产品设计和原型输出', '与设计团队沟通设计内容', '与研发团队探讨项目可行性', '验收开发模块并提出修改建议'],
                 screenshots: [
@@ -1425,6 +1532,24 @@
             document.body.style.overflow = '';
         }
 
+        function getPlatformScreenshots(projectId) {
+            const project = projectData[projectId];
+            if (!project || !project.docs || project.docs.length === 0) return '';
+            
+            let html = '';
+            project.docs.forEach((doc, i) => {
+                let src;
+                if (doc.startsWith('screenshots/')) {
+                    src = doc;
+                } else {
+                    src = generatePlatformScreenshot(projectId, i);
+                }
+                html += `<div class="screenshot-item" onclick="openImageModal('${src}'); event.stopPropagation();"><img src="${src}" alt="平台截图"></div>`;
+            });
+            html += html;
+            return html;
+        }
+
         function openProjectModal(projectId) {
             const project = projectData[projectId];
             if (!project) return;
@@ -1436,6 +1561,11 @@
                         <div class="modal-info-item"><strong>所属公司：</strong><a href="javascript:void(0)" onclick="closeProjectModal(); openCompanyModal('${project.company}');">${project.companyName}</a></div>
                         <div class="modal-info-item"><strong>项目周期：</strong>${project.period}</div>
                         <div class="modal-info-item"><strong>项目状态：</strong><span style="color: ${project.type === '进行中' ? '#34c759' : '#0071e3'}; font-weight: 600;">${project.type}</span></div>
+                    </div>
+                    <div class="modal-info-row" style="margin-top: 12px;">
+                        ${project.url ? `<div class="modal-info-item"><strong>官网：</strong><a href="${project.url}" target="_blank">${project.url}</a></div>` : ''}
+                        ${project.urlAdmin ? `<div class="modal-info-item"><strong>后台：</strong><a href="${project.urlAdmin}" target="_blank">${project.urlAdmin}</a></div>` : ''}
+                        ${project.urlH5 ? `<div class="modal-info-item"><strong>H5：</strong><a href="${project.urlH5}" target="_blank">${project.urlH5}</a></div>` : ''}
                     </div>
                 </div>
                 <div class="modal-section">
@@ -1451,19 +1581,29 @@
                 <div class="modal-section">
                     <h3 class="modal-section-title">原型截图</h3>
                     <div class="screenshots-grid">
-                        ${project.screenshots.map(s => `
-                            <div class="screenshot-item" onclick="openImageModal('${s}'); event.stopPropagation();">
-                                <img src="${s}" alt="截图">
-                            </div>
-                        `).join('')}
+                        <div class="screenshots-scroll">
+                            ${project.screenshots.map(s => `
+                                <div class="screenshot-item" onclick="openImageModal('${s}'); event.stopPropagation();">
+                                    <img src="${s}" alt="原型截图">
+                                </div>
+                            `).join('')}
+                            ${project.screenshots.map(s => `
+                                <div class="screenshot-item" onclick="openImageModal('${s}'); event.stopPropagation();">
+                                    <img src="${s}" alt="原型截图">
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                 </div>
                 <div class="modal-section">
-                    <h3 class="modal-section-title">相关文档</h3>
-                    <ul class="docs-list">
-                        ${project.docs.map(d => `<li>${d}</li>`).join('')}
-                    </ul>
+                    <h3 class="modal-section-title">平台截图</h3>
+                    <div class="screenshots-grid">
+                        <div class="screenshots-scroll">
+                            ${getPlatformScreenshots(projectId)}
+                        </div>
+                    </div>
                 </div>
+
             `;
             document.getElementById('projectModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1472,6 +1612,31 @@
         function closeProjectModal() {
             document.getElementById('projectModal').classList.remove('active');
             document.body.style.overflow = '';
+        }
+
+        function generatePlatformScreenshot(projectId, index) {
+            const screenshotPrompts = {
+                'cz-water': ['water management system dashboard admin panel', 'water consumption statistics charts', 'GIS map water distribution visualization'],
+                'hg-enterprise': ['enterprise service portal dashboard', 'business support system interface', 'policy service platform'],
+                'tl-agriculture': ['farming management dashboard', 'agricultural service platform', 'crop monitoring system'],
+                'xy-queue': ['queue management system UI', 'customer service rating dashboard', 'government service portal'],
+                'jc-enterprise': ['big data analytics dashboard', 'business intelligence platform', 'enterprise service analytics'],
+                'sx-enterprise': ['provincial government portal', 'policy search platform', 'enterprise lifecycle service'],
+                'jz-dangjian': ['party building platform dashboard', 'organization management system', 'party member activity tracking'],
+                'yc-sishuang': ['community service platform', 'member rating system', 'party member reporting'],
+                'jinrong-baohan': ['finance guarantee platform', 'investment project management', 'approval workflow'],
+                'haijiu-weihu': ['telecom maintenance dashboard', 'task management system', 'base station monitoring'],
+                'gaowei-bigdata': ['power grid management', 'customer analytics dashboard', 'electric inspection system'],
+                'dili-ziyuan': ['GIS map platform', 'spatial analysis dashboard', 'layer management system'],
+                'zhangshang-paichusuo': ['police mobile app', 'community safety platform', 'resident service portal'],
+                'binhai-jianfu': ['community work reduction', 'wechat based service', 'workload management'],
+                'yanan-smart': ['smart community platform', 'property service dashboard', 'residential portal'],
+                'xian-sports': ['sports management platform', 'venue booking system', 'fitness activity center'],
+                'lanzhong-life': ['smart community life', 'property management app', 'residential service platform']
+            };
+            const prompts = screenshotPrompts[projectId] || ['platform dashboard', 'system interface', 'admin panel'];
+            const prompt = prompts[index % prompts.length] || prompts[0];
+            return `https://neeko-copilot.bytedance.net/api/text2image?prompt=${encodeURIComponent(prompt + ' modern UI design')}&image_size=landscape_16_9`;
         }
 
         function openImageModal(src) {
