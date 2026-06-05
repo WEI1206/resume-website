@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵玮 - 产品经理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1d1d1f;
+            --secondary-color: #515154;
+            --accent-color: #0071e3;
+            --accent-hover: #0077ed;
+            --bg-color: #ffffff;
+            --section-bg: #f5f5f7;
+            --border-color: #e8e8ed;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, #fafafa 0%, #ffffff 30%);
+            color: var(--primary-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            overflow-x: hidden;
+        }
+
+        .header-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 12px;
+            align-items: start;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .header-center {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-label {
+            font-size: 18px;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 150px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            filter: blur(10px);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            filter: blur(2px);
+        }
+
+        .avatar-label {
+            font-size: 0.78rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-section {
+            margin-bottom: 36px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about-title {
+            text-align: center;
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content {
+            font-size: 16px;
+            color: var(--secondary-color);
+            line-height: 1.7;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .skills-section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: -0.01em;
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, #fafafa 0%, #ffffff 30%);
+            padding: 10px 0;
+            margin: 0 0 10px 0;
+            z-index: 50;
+            border-radius: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .section-wrapper {
+            max-height: calc(100vh - 40px);
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .section-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .section-wrapper::-webkit-scrollbar-track {
+            background: var(--section-bg);
+            border-radius: 3px;
+        }
+
+        .section-wrapper::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .section-wrapper::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            padding: 5px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            background: white;
+            transition: all 0.25s ease;
+            cursor: default;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 113, 227, 0.06);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 34px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-color) 0%, var(--border-color) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 12px;
+            left: -29px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--accent-color);
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0, 113, 227, 0.3);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: calc(100% - 20px);
+        }
+
+        .timeline-date {
+            font-size: 0.87rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .timeline-position {
+            font-size: 0.87rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .timeline-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 10px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            width: 500px;
+            max-width: 100%;
+        }
+
+        .timeline-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+            transform: translateX(4px);
+        }
+
+        .timeline-company {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+            margin-bottom: 14px;
+            white-space: pre-line;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .timeline-tag {
+            padding: 4px 12px;
+            background: var(--section-bg);
+            border-radius: 6px;
+            font-size: 0.72rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: -0.01em;
+        }
+
+        .project-date {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 720px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--section-bg);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.12);
+            color: var(--primary-color);
+        }
+
+        .modal-body {
+            padding: 24px;
+            max-height: calc(100vh - 00px);
+            overflow-y: auto;
+        }
+
+        .modal-section {
+            margin-bottom: 24px;
+        }
+
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .modal-section-content {
+            font-size: 0.92rem;
+            color: var(--secondary-color);
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .modal-info-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .modal-info-item {
+            font-size: 0.92rem;
+            margin-right: 10px;
+        }
+
+        .modal-info-item strong {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-weight: 600;
+        }
+
+        .modal-info-item a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .modal-info-item a:hover {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .modal-list {
+            padding-left: 24px;
+        }
+
+        .modal-list li {
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        .modal-project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .modal-project-item {
+            background: var(--section-bg);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .modal-project-item:hover {
+            background: rgba(0, 113, 227, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .modal-project-item-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .modal-project-item-date {
+            font-size: 0.78rem;
+            color: var(--secondary-color);
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .screenshot-item {
+            aspect-ratio: 16/10;
+            border-radius: var(--radius-md);
+            background: var(--section-bg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.03);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .docs-list {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .docs-list li {
+            padding: 10px 14px;
+            background: var(--section-bg);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.87rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .docs-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .docs-list li::before {
+            content: '📄';
+            font-size: 0.85rem;
+        }
+
+        .image-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            .header-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .header-left, .header-center, .header-right {
+                align-items: center;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .modal {
+                border-radius: var(--radius-md);
+            }
+
+            .modal-header, .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="header-left">
+                <div class="info-item">
+                    <span class="info-label">姓名：</span>
+                    <span class="info-value">赵玮</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">电话：</span>
+                    <span class="info-value">199****6126</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">邮箱：</span>
+                    <span class="info-value">zwshnr126@126.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">工作时长：</span>
+                    <span class="info-value">9+年</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="info-item">
+                    <span class="info-label">职位：</span>
+                    <span class="info-value">产品经理</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">期望薪资：</span>
+                    <span class="info-value">8000-9000</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">地点：</span>
+                    <span class="info-value">太原</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <img src="http://mypics.zhaopin.cn//avatar/2023/7/17/407905de-c105-455b-909c-c8bfe2c6a9ea.jpg" 
+                     alt="赵玮" class="profile-img">
+                
+            </div>
+        </div>
+
+        <div class="about-section">
+            <div class="about-title">自我评价</div>
+            <div class="about-content">拥有7年丰富的产品经验，擅长进行需求分析、原型设计和测试验收，能够精准把握不同产品的关键要素。
+积极学习并应用各类AI工具（如Trae、Axhub、Marvis等），利用AI辅助需求梳理、原型快速生成及资料查找，显著提升产品设计效率与质量。
+具备扎实的项目管理能力，曾独立负责多个项目，能够快速应对变化与挑战，确保项目按时、顺利推进。
+具有领导力，曾成功带领4-7人团队开展项目，擅长提升团队凝聚力与协作效率，确保团队目标的实现。
+精通客户需求挖掘，能客户的实际使用场景融入产品设计，从而提升产品质量和用户体验，解决客户实际问题。
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2 class="section-title">个人技能</h2>
+            <div class="skills-container">
+                <span class="skill-tag">需求分析</span>
+                <span class="skill-tag">原型设计</span>
+                <span class="skill-tag">项目管理</span>
+                <span class="skill-tag">团队领导</span>
+                <span class="skill-tag">AI工具</span>
+                <span class="skill-tag">Axure</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">产品设计</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section-wrapper">
+                <h2 class="section-title">工作经历</h2>
+                <div class="timeline-wrapper">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <span class="timeline-date">2025.01 - 至今</span>
+                            <span class="timeline-position">产品经理 / 7500元/月</span>
+                        </div>
+                        <div class="timeline-card" onclick="openCompanyModal('sxdy')" onmouseenter="filterProjectsByCompany('sxdy')" onmouseleave="showAllProjects()">
+                            <div class="timeline-company">山西自定义科技创新中心有限公司</div>
+                            <div class="timeline-desc">1、深入理解政府、企业、农户等甲方用户需求，将复杂的业务场景（如企业服务、农业协同、政务优化）转化为清晰的产品需求、功能定义与迭代路线图。
+2、与业务方、技术开发、设计及运营团队沟通，明确需求，推动各方对齐目标，确保产品方案切实可行且资源到位。
+3、负责从需求调研、原型评审、开发跟进到上线验收的全过程，把控产品进度与质量，并基于用户反馈与数据表现持续优化产品体验。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">产业互联网平台</span>
+                                <span class="timeline-tag">需求分析</span>
+                                <span class="timeline-tag">产品设计</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <span class="timeline-date">2023.08 - 2024.12</span>
+                            <span class="timeline-position">产品经理 / 8000/月</span>
+                        </div>
+                        <div class="timeline-card" onclick="openCompanyModal('hjl')" onmouseenter="filterProjectsByCompany('hjl')" onmouseleave="showAllProjects()">
+                            <div class="timeline-company">海久六灵互联网有限公司</div>
+                            <div class="timeline-desc">负责公司主打通信项目的移动端功能设计与逻辑架构，并兼任后台功能设计。从需求评审到功能验收，精确掌控项目进度，协助产品负责人推动项目高效实施，确保按时交付。高效完成各类临时项目任务，涉及消防、保函、项目管控、公共服务、灵活用工等多个领域。主导晋中市两新领域党建平台和榆次区组织部四双专项平台的搭建工作。
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">通信产品</span>
+                                <span class="timeline-tag">党建平台</span>
+                                <span class="timeline-tag">项目管理</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <span class="timeline-date">2022.06 - 2023.07</span>
+                            <span class="timeline-position">产品经理 / 7000元/月</span>
+                        </div>
+                        <div class="timeline-card" onclick="openCompanyModal('ltkj')" onmouseenter="filterProjectsByCompany('ltkj')" onmouseleave="showAllProjects()">
+                            <div class="timeline-company">太原市灵图科技开发有限公司</div>
+                            <div class="timeline-desc">1.负责和客户沟通项目需求，并进行需求确认
+2.根据沟通的需求进行原型设计，以及和设计研发确认
+3.根据招标项目进行标书编制
+4.根据项目验收准备相关文档</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">企业服务</span>
+                                <span class="timeline-tag">标书编制</span>
+                                <span class="timeline-tag">需求确认</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <span class="timeline-date">2021.04 - 2022.05</span>
+                            <span class="timeline-position">产品经理 / 5000元/月</span>
+                        </div>
+                        <div class="timeline-card" onclick="openCompanyModal('fem')" onmouseenter="filterProjectsByCompany('fem')" onmouseleave="showAllProjects()">
+                            <div class="timeline-company">山西菲恩曼科技有限公司</div>
+                            <div class="timeline-desc">1. 负责公司及分公司的产品设计、功能实现和不断优化改进；
+2. 跟进洽谈中的产品，整理输出产品资料，为项目提供产品支撑；
+3. 输出所参与项目的原型，文档，并和研发讨论可行性；
+4. 持续跟进西安体育大管家运营侧和体育局项目要求，不断优化满足客户要求；
+5. 负责产品界面和交互全局和细节设计，推动产品交互体验持续提升；
+6. 规划管理项目进度，推动项目的技术实现，把控项目实施质量和效率；
+7. 指导和管理设计师，对项目效果图提出修改意见；
+8. 参与分公司的部分项目汇报或产品培训等工作。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">互联网电商</span>
+                                <span class="timeline-tag">团队管理</span>
+                                <span class="timeline-tag">UI设计</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-header">
+                            <span class="timeline-date">2018.06 - 2021.03</span>
+                            <span class="timeline-position">产品经理 / 4000元/月</span>
+                        </div>
+                        <div class="timeline-card" onclick="openCompanyModal('lzy')" onmouseenter="filterProjectsByCompany('lzy')" onmouseleave="showAllProjects()">
+                            <div class="timeline-company">山西兰众网络科技有限公司</div>
+                            <div class="timeline-desc">1、负责兰众云物管前后端各模块的产品设计和原型输出；
+2、负责和设计沟通所需设计内容，并探讨相关内容；
+3、和研发沟通交流项目的可实施性并做出相应调整；
+4、验收研发所开发模块的使用，并提出修改建议。</div>
+                            <div class="timeline-tags">
+                                <span class="timeline-tag">物业管理</span>
+                                <span class="timeline-tag">产品设计</span>
+                                <span class="timeline-tag">研发沟通</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        
+        </div>
+        <div class="section-wrapper">
+                <h2 class="section-title">项目经历</h2>
+                <div class="project-list">
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('cz-water')">
+                        <div class="project-header">
+                            <span class="project-title">长治市城管非居民用水定额管理平台</span>
+                            <span class="project-date">2026.01 - 至今</span>
+                        </div>
+                        <div class="project-desc">【项目概况】长治市城管非居民用水定额管理系统是为政府水务管理部门打造的数字化管理平台，包含H5公众端与后台管理端。系统对非居民用水户实行定额化闭环管理，涵盖用水户管理、定额标准制定、超额监控、累进加价计费、多维度统计及可视化决策支持，实现水资源管理的标准化与智能化。
+
+【我的责任】负责后台管理平台的整体设计与开发。包括用水户管理、定额管理、用水数据监控、计划用水管理、多维度统计报表等功能模块的实现，并建设数据大屏与地理分布地图等可视化决策支持模块，支撑后台全流程业务闭环。</div>
+                    </div>
+
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('hg-enterprise')">
+                        <div class="project-header">
+                            <span class="project-title">壶关县企业服务平台</span>
+                            <span class="project-date">2025.08 - 至今</span>
+                        </div>
+                        <div class="project-desc">【项目概况】平台定位为企业全生命周期"一站式"综合服务载体，核心整合政策服务、服务超市、展示推介、公共服务、企业信息管理及基础支撑六大模块。聚焦资源打通与功能聚合，实现政务审批、政策精准触达、产业链协同、低费率融资担保、特色产品市场对接等核心功能闭环。通过服务机制优化，破解传统服务碎片化、流程繁琐等痛点，核心目标是降低企业制度性成本、提升审批效率，为传统产业转型及新兴产业集聚提供数字化支撑，赋能区域经济高质量发展。
+
+【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。</div>
+                    </div>
+
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('tl-agriculture')">
+                        <div class="project-header">
+                            <span class="project-title">屯留综合农事服务平台</span>
+                            <span class="project-date">2025.07 - 2025.12</span>
+                        </div>
+                        <div class="project-desc">【项目概况】构建了"政府搭台、协会引领、金融助力、保险护航、服务主体唱戏"的协同机制。该平台通过农事服务中心为主的架构，整合产前农资统购、产中耕种防收以及产后烘干、销售等全产业链服务资源，旨在系统性解决"谁来种地"、"怎么种好地"的难题。
+
+【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。主要负责PC端产品原型设计，包括后续产品验收及演示需要。</div>
+                    </div>
+
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('xy-queue')">
+                        <div class="project-header">
+                            <span class="project-title">襄垣县排队叫号好差评升级项目</span>
+                            <span class="project-date">2025.03 - 2025.07</span>
+                        </div>
+                        <div class="project-desc">【项目概况】为解决传统模式下群众等待时间长、服务体验不佳等问题。系统集成了智能取号终端、窗口显示屏和语音播报系统，支持身份证取号，并提供排队信息查询。背后的管理平台能够实现对业务窗口的动态调度。与以往不同的是，新的"好差评"机制赋予了办事群众现场评价的权利，将服务质量的监督权直接交到了群众手中。
+
+【我的责任】负责和售前沟通方案整体需要，解析产品设计主题。负责全部服务端产品原型设计，包括后续产品验收。</div>
+                    </div>
+
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('jc-enterprise')">
+                        <div class="project-header">
+                            <span class="project-title">晋城企业服务平台升级项目</span>
+                            <span class="project-date">2025.01 - 至今</span>
+                        </div>
+                        <div class="project-desc">【项目概况】构建了一套多元化、协同高效的企业服务体系，核心平台包括由市民营经济发展促进中心运营的综合性"晋城市企业服务平台"、运用大数据能力为企业创新赋能的"晋城市企业大数据服务平台"。平台体现了政府从管理者向服务者的角色转变，通过"承诺制+标准地+全代办"等创新机制，为企业提供从政策推送、金融支持到项目落地的一站式全生命周期服务。
+
+【我的责任】负责上线后甲方持续优化需求，包括需求沟通及相关产品原型设计和后续验收。</div>
+                    </div>
+
+                    <div class="project-card" data-company="sxdy" onclick="openProjectModal('sx-enterprise')">
+                        <div class="project-header">
+                            <span class="project-title">山西省民营经济一站式综合服务平台</span>
+                            <span class="project-date">2025.01 - 至今</span>
+                        </div>
+                        <div class="project-desc">【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。
+
+【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。</div>
+                    </div>
+
+                    <div class="project-card" data-company="hjl" onclick="openProjectModal('jz-dangjian')">
+                        <div class="project-header">
+                            <span class="project-title">晋中市新兴领域党建工作平台</span>
+                            <span class="project-date">2024.08 - 2024.12</span>
+                        </div>
+                        <div class="project-desc">【项目概况】新兴领域党建工作平台主要针对"两企三新"范围内的所有党组织，进行党建相关数据的归纳、收集与展示。平台旨在通过数字化手段提升党务工作管理效率，方便党组织在新兴领域内进行党建工作的组织与监督。
+
+【我的责任】负责平台的整体功能设计，特别是数据归纳收集与展示模块的设计。主导党组织信息采集的设计，设计党员活动记录、党费管理、党组织任务跟进等功能，确保党务工作能够通过平台进行实时记录与追踪。</div>
+                    </div>
+
+                    <div class="project-card" data-company="hjl" onclick="openProjectModal('yc-sishuang')">
+                        <div class="project-header">
+                            <span class="project-title">榆次区组织部四双专项服务平台</span>
+                            <span class="project-date">2024.08 - 2024.12</span>
+                        </div>
+                        <div class="project-desc">【项目概况】四双专项服务平台主要面向社区内的党员，提供党员报到、服务包联及评分等功能。平台旨在优化党员的社区服务工作，通过数字化管理提升党组织在基层社区中的服务能力。
+
+【我的责任】负责平台的功能设计与需求对接，主导党员信息录入、报到流程的设计，优化党员服务包联与评分功能，增加活动参与记录与反馈机制，确保平台功能符合实际应用需求。</div>
+                    </div>
+
+                    <div class="project-card" data-company="hjl" onclick="openProjectModal('jinrong-baohan')">
+                        <div class="project-header">
+                            <span class="project-title">金融保函平台</span>
+                            <span class="project-date">2023.10 - 2024.12</span>
+                        </div>
+                        <div class="project-desc">【项目概况】金融保函平台与省担保公司合作，旨在简化金融保函的申请与发放流程。平台通过数字化管理，提供从保函申请、审核、发放到归档的全流程服务。后期进一步优化了与投资项目相关的功能。
+
+【我的责任】负责平台的整体功能设计与优化工作。主导金融保函发放申请的全流程功能设计，包括申请表单、审批流程的搭建以及发放结果的记录与展示。后期优化投资项目管理等功能。</div>
+                    </div>
+
+                    <div class="project-card" data-company="hjl" onclick="openProjectModal('haijiu-weihu')">
+                        <div class="project-header">
+                            <span class="project-title">海久六灵维护共享平台</span>
+                            <span class="project-date">2023.08 - 2024.08</span>
+                        </div>
+                        <div class="project-desc">【项目概况】海久六灵数字维护共享平台旨在为通信基站提供共享维护服务，提升基站的运营效率与维护质量。平台集成多种功能，覆盖从维护任务分配到结果验收的全过程。
+
+【我的责任】负责平台的移动端功能设计和部分后台功能设计。设计并实现通信基站维护任务的展示、调度与进度跟踪等关键功能，参与后台个人结算优化、任务分配和结果反馈等功能设计。</div>
+                    </div>
+
+                    <div class="project-card" data-company="ltkj" onclick="openProjectModal('gaowei-bigdata')">
+                        <div class="project-header">
+                            <span class="project-title">高危及重要客户大数据深化应用</span>
+                            <span class="project-date">2022.08 - 2023.07</span>
+                        </div>
+                        <div class="project-desc">【项目概况】山西省高危及重要客户大数据深化应用项目旨在通过对省内用电大客户关系的管理，提升其用电效率和安全性，为电力公司的管理工作提供强大支持。
+
+【我的责任】负责客户档案管理、用电检查、保电任务与应急演练等功能模块的设计与实现，通过大数据分析提高检查的精准度和效率。</div>
+                    </div>
+
+                    <div class="project-card" data-company="ltkj" onclick="openProjectModal('dili-ziyuan')">
+                        <div class="project-header">
+                            <span class="project-title">地理资源服务中心</span>
+                            <span class="project-date">2022.06 - 2022.09</span>
+                        </div>
+                        <div class="project-desc">【项目概况】一个基于电网GIS的综合展示平台，旨在提供电网相关图层信息的综合展示和多种组件，以供其他系统进行调用。支持跨平台集成、数据共享与协同工作。
+
+【我的责任】负责平台的整体架构设计，提供地图浏览、图层管理、属性查询、空间分析等组件，确保平台具有良好的可扩展性和可定制性。</div>
+                    </div>
+
+                    <div class="project-card" data-company="fem" onclick="openProjectModal('zhangshang-paichusuo')">
+                        <div class="project-header">
+                            <span class="project-title">掌上派出所</span>
+                            <span class="project-date">2021.09 - 2021.11</span>
+                        </div>
+                        <div class="project-desc">【项目概况】掌上派出所运用大数据技术汇聚、分析居民信息，使警民沟通更加便捷。为居民建立数字化的沟通渠道，提升居民防范意识，打造新型警民互动融合应用典范。
+
+【我的责任】协助其他产品经理进行原型设计和产品设计，验收产品并提出相应整改建议。</div>
+                    </div>
+
+                    <div class="project-card" data-company="fem" onclick="openProjectModal('binhai-jianfu')">
+                        <div class="project-header">
+                            <span class="project-title">滨海新区减负平台</span>
+                            <span class="project-date">2021.08 - 2021.11</span>
+                        </div>
+                        <div class="project-desc">【项目概况】滨海新区减负平台帮助社区工作人员实现"减表"、"减群"、"减APP"等多方位减负。借用企业微信平台帮助社区工作人员实现多方位多层次的工作减负。
+
+【我的责任】负责前期产品调研和社区人员沟通，负责产品的规划和设计，负责产品后续向社区工作人员培训和收集反馈。</div>
+                    </div>
+
+                    <div class="project-card" data-company="fem" onclick="openProjectModal('yanan-smart')">
+                        <div class="project-header">
+                            <span class="project-title">延安智慧社区</span>
+                            <span class="project-date">2021.07 - 2022.04</span>
+                        </div>
+                        <div class="project-desc">【项目概况】延安新区智慧社区为延安新区居民提供物业服务和物业缴费服务，为生活提供便利。为其他数据中台提供数据依据，同时对接其他城市服务。
+
+【我的责任】负责项目整体进度和项目规划，负责和其他厂商进行对接和数据对接，负责整体产品规划和研发进度规划，负责产品整体验收和后期交付。</div>
+                    </div>
+
+                    <div class="project-card" data-company="fem" onclick="openProjectModal('xian-sports')">
+                        <div class="project-header">
+                            <span class="project-title">西安体育大管家</span>
+                            <span class="project-date">2021.04 - 2022.05</span>
+                        </div>
+                        <div class="project-desc">【项目概况】"西安体育大管家"智慧平台是西安市体育局联合腾讯云全力打造的全民健身运动平台。平台构建四级管理模式，集合赛事服务、场馆预约、国民体质监测、体育资讯、科学指导等多种功能。
+
+【我的责任】负责日常使用过程中运营侧所提出的需求和优化收集，负责体育局所提出需求的整理和产品设计，负责功能研发完成后的验收和部分测试工作。</div>
+                    </div>
+
+                    <div class="project-card" data-company="lzy" onclick="openProjectModal('lanzhong-life')">
+                        <div class="project-header">
+                            <span class="project-title">兰众生活</span>
+                            <span class="project-date">2019.06 - 2021.03</span>
+                        </div>
+                        <div class="project-desc">【项目概况】旨在通过智慧社区的打造，为业主提供更加便捷、优质的服务，包括智能物业服务、在线购物服务、社区社交服务、智能安防服务等。
+
+【我的责任】负责兰众云物管前后端各模块的产品设计和原型输出，与设计和研发团队沟通协调，确保项目顺利推进和验收。</div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="modal-overlay" id="companyModal" onclick="closeCompanyModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="companyModalTitle">公司详情</h2>
+                <button class="modal-close" onclick="closeCompanyModal()">×</button>
+            </div>
+            <div class="modal-body" id="companyModalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="projectModal" onclick="closeProjectModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="projectModalTitle">项目详情</h2>
+                <button class="modal-close" onclick="closeProjectModal()">×</button>
+            </div>
+            <div class="modal-body" id="projectModalBody"></div>
+        </div>
+    </div>
+
+    <div class="image-modal" id="imageModal" onclick="closeImageModal()">
+        <img id="modalImage" src="" alt="预览">
+    </div>
+
+    <script>
+        const companyData = {
+            sxdy: {
+                name: '山西自定义科技创新中心有限公司',
+                location: '太原',
+                position: '产品经理',
+                salary: '6001-8000元/月',
+                period: '2025年01月 - 至今',
+                description: '负责产业互联网平台的产品设计工作。深入理解政府、企业、农户等甲方用户需求，将复杂的业务场景（如企业服务、农业协同、政务优化）转化为清晰的产品需求、功能定义与迭代路线图。与业务方、技术开发、设计及运营团队沟通，明确需求，推动各方对齐目标，确保产品方案切实可行且资源到位。负责从需求调研、原型评审、开发跟进到上线验收的全过程，把控产品进度与质量，并基于用户反馈与数据表现持续优化产品体验。',
+                achievements: ['深入理解政府、企业、农户等用户需求，转化为清晰的产品需求', '与多团队沟通协调，推动产品方案落地', '负责产品全流程管理，持续优化产品体验'],
+                projects: [
+                    { id: 'cz-water', name: '长治市城管非居民用水定额管理平台', period: '2026.01-至今' },
+                    { id: 'hg-enterprise', name: '壶关县企业服务平台', period: '2025.08-至今' },
+                    { id: 'tl-agriculture', name: '屯留综合农事服务平台', period: '2025.07-2025.12' },
+                    { id: 'xy-queue', name: '襄垣县排队叫号好差评升级项目', period: '2025.03-2025.07' },
+                    { id: 'jc-enterprise', name: '晋城企业服务平台升级项目', period: '2025.01-至今' },
+                    { id: 'sx-enterprise', name: '山西省民营经济一站式综合服务平台', period: '2025.01-至今' }
+                ]
+            },
+            hjl: {
+                name: '海久六灵互联网有限公司',
+                location: '太原',
+                position: '产品经理',
+                salary: '6001-8000元/月',
+                period: '2023年08月 - 2024年12月',
+                description: '负责公司主打通信项目的移动端功能设计与逻辑架构，并兼任后台功能设计。从需求评审到功能验收，精确掌控项目进度，协助产品负责人推动项目高效实施，确保按时交付。高效完成各类临时项目任务，涉及消防、保函、项目管控、公共服务、灵活用工等多个领域。主导晋中市两新领域党建平台和榆次区组织部四双专项平台的搭建工作。',
+                achievements: ['负责通信项目移动端功能设计与逻辑架构', '主导党建平台搭建并推广至全省', '高效完成多个临时项目的功能设计'],
+                projects: []
+            },
+            ltkj: {
+                name: '太原市灵图科技开发有限公司',
+                location: '太原',
+                position: '产品经理',
+                salary: '6001-8000元/月',
+                period: '2022年06月 - 2023年07月',
+                description: '负责和客户沟通项目需求，并进行需求确认。根据沟通的需求进行原型设计，以及和设计研发确认。根据招标项目进行标书编制，并根据项目验收准备相关文档。',
+                achievements: ['负责客户需求沟通与确认', '完成原型设计与研发确认', '编制招标项目标书'],
+                projects: []
+            },
+            fem: {
+                name: '山西菲恩曼科技有限公司',
+                location: '太原',
+                position: '产品经理',
+                salary: '4001-6000元/月',
+                period: '2021年04月 - 2022年05月',
+                description: '负责公司及分公司的产品设计、功能实现和不断优化改进。跟进洽谈中的产品，整理输出产品资料，为项目提供产品支撑。输出所参与项目的原型、文档，并和研发讨论可行性。持续跟进西安体育大管家运营侧和体育局项目要求，不断优化满足客户要求。',
+                achievements: ['负责产品设计、功能实现和优化', '跟进西安体育大管家运营侧项目', '指导和管理设计师团队'],
+                projects: []
+            },
+            lzy: {
+                name: '山西兰众网络科技有限公司',
+                location: '太原',
+                position: '产品经理',
+                salary: '4001-6000元/月',
+                period: '2018年06月 - 2021年03月',
+                description: '负责兰众云物管前后端各模块的产品设计和原型输出。负责和设计沟通所需设计内容，并探讨相关内容。和研发沟通交流项目的可实施性并做出相应调整。验收研发所开发模块的使用，并提出修改建议。',
+                achievements: ['负责兰众云物管产品设计和原型输出', '与设计团队沟通设计内容', '与研发团队探讨项目可行性'],
+                projects: []
+            },
+            rkms: {
+                name: '北京睿科铭硕科技有限公司',
+                location: '北京',
+                position: 'UI设计师',
+                salary: '2001-4000元/月',
+                period: '2017年05月 - 2018年05月',
+                description: '负责与政府部门相关人员进行内容需求对接，并与开发及项目相关人员进行交流，确定项目的整体方向。负责项目的页面整体规划及设计，协助前端工程师进行前端相关工作，并与客户完成对接。',
+                achievements: ['负责政府部门需求对接', '项目页面整体规划及设计', '协助前端工程师完成前端工作'],
+                projects: []
+            }
+        };
+
+        const projectData = {
+            'cz-water': {
+                name: '长治市城管非居民用水定额管理平台',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2026年01月 - 至今',
+                type: '进行中',
+                description: '【项目概况】长治市城管非居民用水定额管理系统是为政府水务管理部门打造的数字化管理平台，包含H5公众端与后台管理端。系统对非居民用水户实行定额化闭环管理，涵盖用水户管理、定额标准制定、超额监控、累进加价计费、多维度统计及可视化决策支持，实现水资源管理的标准化与智能化。\n\n【我的责任】负责后台管理平台的整体设计与开发。包括用水户管理、定额管理、用水数据监控、计划用水管理、多维度统计报表等功能模块的实现，并建设数据大屏与地理分布地图等可视化决策支持模块，支撑后台全流程业务闭环。',
+                responsibilities: ['负责后台管理平台的整体设计与开发', '用水户管理、定额管理功能模块实现', '用水数据监控功能设计', '多维度统计报表功能模块开发', '数据大屏与地理分布地图可视化决策支持模块建设'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=water%20management%20dashboard%20government%20system%20modern%20UI%20design&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=water%20consumption%20statistics%20charts%20visualization%20admin%20panel&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=GIS%20map%20water%20distribution%20visualization%20dashboard&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：用水定额管理平台需求规格说明', '原型设计：Axure RP 原型文件', '数据指标：核心KPI体系说明', '测试文档：功能测试用例']
+            },
+            'hg-enterprise': {
+                name: '壶关县企业服务平台',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年08月 - 至今',
+                type: '进行中',
+                description: '【项目概况】平台定位为企业全生命周期"一站式"综合服务载体，核心整合政策服务、服务超市、展示推介、公共服务、企业信息管理及基础支撑六大模块。聚焦资源打通与功能聚合，实现政务审批、政策精准触达、产业链协同、低费率融资担保、特色产品市场对接等核心功能闭环。通过服务机制优化，破解传统服务碎片化、流程繁琐等痛点，核心目标是降低企业制度性成本、提升审批效率，为传统产业转型及新兴产业集聚提供数字化支撑，赋能区域经济高质量发展。\n\n【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。',
+                responsibilities: ['负责前期需求调研工作及整体设计理念', '构建平台整体功能体系', '负责平台各服务端部分原型设计', '与其他同事完成整体项目原型设计'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=enterprise%20service%20platform%20dashboard%20modern%20clean%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=government%20service%20portal%20business%20support%20system&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：企业服务平台需求规格', '原型设计：平台整体架构图', '需求文档：功能模块说明']
+            },
+            'tl-agriculture': {
+                name: '屯留综合农事服务平台',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年07月 - 2025年12月',
+                type: '已完成',
+                description: '【项目概况】构建了"政府搭台、协会引领、金融助力、保险护航、服务主体唱戏"的协同机制。该平台通过农事服务中心为主的架构，整合产前农资统购、产中耕种防收以及产后烘干、销售等全产业链服务资源，旨在系统性解决"谁来种地"、"怎么种好地"的难题。\n\n【我的责任】负责前期需求调研工作及整体设计理念。构建平台整体功能体系。主要负责PC端产品原型设计，包括后续产品验收及演示需要。',
+                responsibilities: ['负责前期需求调研工作及整体设计理念', '构建平台整体功能体系', '主要负责PC端产品原型设计', '负责产品验收及演示准备'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=agriculture%20farming%20service%20platform%20dashboard%20UI%20design&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=farming%20management%20system%20crop%20agricultural%20dashboard&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：农事服务平台需求说明', '原型设计：PC端产品原型', '验收文档：项目验收报告']
+            },
+            'xy-queue': {
+                name: '襄垣县排队叫号好差评升级项目',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年03月 - 2025年07月',
+                type: '已完成',
+                description: '【项目概况】为解决传统模式下群众等待时间长、服务体验不佳等问题。系统集成了智能取号终端、窗口显示屏和语音播报系统，支持身份证取号，并提供排队信息查询。背后的管理平台能够实现对业务窗口的动态调度。与以往不同的是，新的"好差评"机制赋予了办事群众现场评价的权利，将服务质量的监督权直接交到了群众手中。\n\n【我的责任】负责和售前沟通方案整体需要，解析产品设计主题。负责全部服务端产品原型设计，包括后续产品验收。',
+                responsibilities: ['负责和售前沟通方案整体需要', '解析产品设计主题', '负责全部服务端产品原型设计', '负责产品验收'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=queue%20management%20system%20government%20service%20UI%20design&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=customer%20feedback%20rating%20system%20interface%20modern&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：排队叫号好差评系统需求', '原型设计：服务端产品原型', '测试报告：功能测试结果']
+            },
+            'jc-enterprise': {
+                name: '晋城企业服务平台升级项目',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年01月 - 至今',
+                type: '进行中',
+                description: '【项目概况】构建了一套多元化、协同高效的企业服务体系，核心平台包括由市民营经济发展促进中心运营的综合性"晋城市企业服务平台"、运用大数据能力为企业创新赋能的"晋城市企业大数据服务平台"。平台体现了政府从管理者向服务者的角色转变，通过"承诺制+标准地+全代办"等创新机制，为企业提供从政策推送、金融支持到项目落地的一站式全生命周期服务。\n\n【我的责任】负责上线后甲方持续优化需求，包括需求沟通及相关产品原型设计和后续验收。',
+                responsibilities: ['负责上线后甲方持续优化需求', '需求沟通及相关产品原型设计', '负责后续验收工作'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=big%20data%20enterprise%20service%20platform%20dashboard%20analytics&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=business%20intelligence%20platform%20modern%20UI%20design&image_size=landscape_16_9'
+                ],
+                docs: ['需求文档：优化需求说明', '原型设计：迭代功能原型', '验收文档：优化功能验收报告']
+            },
+            'sx-enterprise': {
+                name: '山西省民营经济一站式综合服务平台',
+                company: 'sxdy',
+                companyName: '山西自定义科技创新中心有限公司',
+                period: '2025年01月 - 至今',
+                type: '进行中',
+                description: '【项目概况】集政策、政务、金融、法律等多维服务于一体的省级官方总门户。采用"1+3+N"架构，即一个统一入口，整合政务服务、运行监测和公共服务三大核心板块，并衍生出政策检索、供需对接、诉求办理等多项专项功能，旨在构建一个线上线下深度融合的服务生态，为全省民营企业提供覆盖全生命周期的全方位支持。\n\n【我的责任】负责平台各服务端部分原型设计，与其他同事完成整体项目原型设计。在上线后，独立负责整体项目后续优化及需求调整内容的跟进、调研、原型绘制等工作。',
+                responsibilities: ['负责平台各服务端部分原型设计', '与其他同事完成整体项目原型设计', '独立负责整体项目后续优化及需求调整', '跟进调研、原型绘制等工作'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=provincial%20government%20service%20portal%20comprehensive%20platform%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=policy%20service%20platform%20government%20portal%20modern%20design&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：省级企业服务平台需求规格', '架构设计："1+3+N"架构说明', '原型设计：各服务端产品原型']
+            },
+            'jz-dangjian': {
+                name: '晋中市新兴领域党建工作平台',
+                company: 'hjl',
+                companyName: '海久六灵互联网有限公司',
+                period: '2024年08月 - 2024年12月',
+                type: '已完成',
+                description: '【项目概况】新兴领域党建工作平台主要针对"两企三新"范围内的所有党组织，进行党建相关数据的归纳、收集与展示。平台旨在通过数字化手段提升党务工作管理效率，方便党组织在新兴领域（如新经济组织、新社会组织、新就业群体等）内进行党建工作的组织与监督。平台包括党组织基本信息、党务工作进展、党员活动情况等数据的展示，帮助社工工作部及时掌握党组织动态，确保党务工作的透明化、规范化和高效化。\n\n【我的责任】负责平台的整体功能设计，特别是数据归纳收集与展示模块的设计。在项目初期，主导了党组织信息采集的设计，确保数据的准确性与完整性。在后期开发中，着重设计了党务相关工作功能，如党员活动记录、党费管理、党组织任务跟进等，确保每个党组织的党务工作能够通过平台进行实时记录与追踪。后续与客户持续对接需求，优化数据展示方式，以提升用户体验和数据的可视化效果。',
+                responsibilities: ['负责平台的整体功能设计', '主导党组织信息采集设计', '设计党员活动记录、党费管理等功能', '优化数据展示方式'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=party%20building%20platform%20government%20dashboard%20modern%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=organization%20management%20system%20admin%20panel&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：党建工作平台需求规格', '原型设计：数据展示模块', '测试文档：功能测试用例']
+            },
+            'yc-sishuang': {
+                name: '榆次区组织部四双专项服务平台',
+                company: 'hjl',
+                companyName: '海久六灵互联网有限公司',
+                period: '2024年08月 - 2024年12月',
+                type: '已完成',
+                description: '【项目概况】四双专项服务平台主要面向社区内的党员，提供党员报到、服务包联及评分等功能。平台旨在优化党员的社区服务工作，通过数字化管理提升党组织在基层社区中的服务能力。党员通过平台进行报到登记、参与社区活动，并通过系统对其服务情况进行评分，方便党组织对党员的表现进行考核和管理。\n\n【我的责任】负责平台的功能设计与需求对接，特别是在党员报到、服务包联和评分功能模块的设计上。在平台的初期阶段，主导了党员信息录入、报到流程的设计，确保信息的准确性和操作的便捷性。在优化阶段，根据用户需求，优化了党员服务包联与评分功能，增加了活动参与记录与反馈机制，以便党组织能够及时了解党员在社区活动中的表现，并进行有效管理。整个过程中，负责与需求方沟通，确保平台功能符合实际应用需求。',
+                responsibilities: ['负责平台的功能设计与需求对接', '主导党员信息录入、报到流程设计', '优化党员服务包联与评分功能', '增加活动参与记录与反馈机制'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=community%20party%20member%20service%20platform%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=rating%20system%20dashboard%20modern%20design&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：四双专项服务平台需求', '原型设计：党员报到模块', '验收文档：项目验收报告']
+            },
+            'jinrong-baohan': {
+                name: '金融保函平台',
+                company: 'hjl',
+                companyName: '海久六灵互联网有限公司',
+                period: '2023年10月 - 2024年12月',
+                type: '已完成',
+                description: '【项目概况】金融保函平台与省担保公司合作，旨在简化金融保函的申请与发放流程。平台通过数字化管理，提供从保函申请、审核、发放到归档的全流程服务，帮助用户高效完成金融保函的办理。后期项目进一步优化了与投资项目相关的功能，以提升投资项目的风险管控、资金流转及保障措施的透明度和效率。\n\n【我的责任】负责平台的整体功能设计与优化工作。在平台的初期阶段，主导了金融保函发放申请的全流程功能设计，包括申请表单的设计、审批流程的搭建以及发放结果的记录与展示。在后期优化阶段，根据领导要求深入分析了与投资项目相关的功能需求，并根据使用场景进行优化，增加了投资项目管理等功能。',
+                responsibilities: ['负责平台的整体功能设计', '主导金融保函发放申请全流程设计', '优化投资项目相关功能', '增加投资项目管理功能'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=finance%20guarantee%20platform%20dashboard%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=investment%20project%20management%20system&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：金融保函平台需求规格', '原型设计：审批流程模块', '优化文档：投资项目功能说明']
+            },
+            'haijiu-weihu': {
+                name: '海久六灵维护共享平台',
+                company: 'hjl',
+                companyName: '海久六灵互联网有限公司',
+                period: '2023年08月 - 2024年08月',
+                type: '已完成',
+                description: '【项目概况】海久六灵数字维护共享平台旨在为通信基站提供共享维护服务，提升基站的运营效率与维护质量。平台集成了多种功能，帮助通信运营商在管理与维护基站过程中实现资源共享、优化调度和降低成本。平台覆盖了从维护任务分配到结果验收的全过程，旨在提升数据透明度和管理效率。\n\n【我的责任】负责平台的移动端功能设计和部分后台功能设计。在移动端，设计并实现了通信基站维护任务的展示、调度与进度跟踪等关键功能，确保用户能够便捷高效地进行操作。与此同时，还参与了后台部分功能的设计，包括个人结算优化、任务分配和结果反馈等，确保平台在后台操作上的流畅性与稳定性。',
+                responsibilities: ['负责平台的移动端功能设计', '设计通信基站维护任务展示与调度', '参与后台个人结算优化', '设计任务分配和结果反馈功能'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=telecom%20base%20station%20maintenance%20platform%20mobile%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=task%20management%20system%20dashboard&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：维护共享平台需求规格', '原型设计：移动端功能', '验收文档：项目验收报告']
+            },
+            'gaowei-bigdata': {
+                name: '高危及重要客户大数据深化应用',
+                company: 'ltkj',
+                companyName: '太原市灵图科技开发有限公司',
+                period: '2022年08月 - 2023年07月',
+                type: '已完成',
+                description: '【项目概况】山西省高危及重要客户大数据深化应用项目旨在通过对省内用电大客户关系的管理，提升其用电效率和安全性，同时也为电力公司的管理工作提供强大的支持。项目主要内容包括：1.客户档案管理：收集并完善高危及重要客户的档案信息，包括基本信息、用电情况、历史记录等；2.用电检查：为电力公司进行用电检查工作提供便利，包括周期性检查、专项检查和特殊检查；3.保电任务与应急演练：支持客户的保电任务和应急演练工作。',
+                responsibilities: ['负责客户档案管理功能设计', '设计用电检查模块', '负责保电任务与应急演练功能', '通过大数据分析提高检查精准度'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=big%20data%20electric%20power%20management%20dashboard&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=customer%20management%20system%20power%20company&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：高危客户大数据应用需求', '原型设计：用电检查模块', '测试文档：功能测试用例']
+            },
+            'dili-ziyuan': {
+                name: '地理资源服务中心',
+                company: 'ltkj',
+                companyName: '太原市灵图科技开发有限公司',
+                period: '2022年06月 - 2022年09月',
+                type: '已完成',
+                description: '【项目概况】一个基于电网GIS的综合展示平台，旨在提供电网相关图层信息的综合展示和多种组件，以供其他系统进行调用。核心功能包括：1.综合展示电网相关图层信息；2.提供多种组件，包括地图浏览组件、图层管理组件、属性查询组件、空间分析组件等；3.跨平台集成；4.数据共享与协同；5.具有良好的可扩展性和可定制性。',
+                responsibilities: ['负责平台整体架构设计', '提供地图浏览、图层管理组件', '设计属性查询、空间分析组件', '确保平台可扩展性和可定制性'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=GIS%20map%20platform%20electric%20grid%20visualization&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=spatial%20analysis%20dashboard%20modern%20UI&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：地理资源服务中心需求', '架构设计：平台整体架构', '原型设计：GIS组件']
+            },
+            'zhangshang-paichusuo': {
+                name: '掌上派出所',
+                company: 'fem',
+                companyName: '山西菲恩曼科技有限公司',
+                period: '2021年09月 - 2021年11月',
+                type: '已完成',
+                description: '【项目概况】掌上派出所运用大数据技术汇聚、分析居民信息，使警民沟通更加便捷。为居民建立数字化的沟通渠道，提升居民防范意识。打造新型警民互动融合应用典范，增强社会公众对科技进步的认同感、对城市发展的获得感，提升城市居民的归属感和幸福指数。\n\n【我的责任】1、协助其他产品经理进行原型设计和产品设计；2、验收产品并提出相应整改。',
+                responsibilities: ['协助原型设计和产品设计', '验收产品并提出整改建议'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=police%20app%20mobile%20platform%20community%20service&image_size=landscape_16_9'
+                ],
+                docs: ['协助文档：原型设计说明', '验收报告：产品验收结果']
+            },
+            'binhai-jianfu': {
+                name: '滨海新区减负平台',
+                company: 'fem',
+                companyName: '山西菲恩曼科技有限公司',
+                period: '2021年08月 - 2021年11月',
+                type: '已完成',
+                description: '【项目概况】滨海新区为社区工作人员工作减负实现平台帮助，实现"减表"、"减群"、"减APP"等多方位减负。借用企业微信平台帮助社区工作人员实现多方位多层次的工作减负。\n\n【我的责任】1、负责前期产品调研和社区人员沟通；2、负责产品的规划和设计；3、负责产品后续向社区工作人员培训和收集反馈。',
+                responsibilities: ['负责前期产品调研和社区人员沟通', '负责产品的规划和设计', '负责产品培训和反馈收集'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=community%20work%20reduction%20platform%20wechat%20based&image_size=landscape_16_9'
+                ],
+                docs: ['需求文档：减负平台需求说明', '培训文档：社区工作人员培训手册']
+            },
+            'yanan-smart': {
+                name: '延安智慧社区',
+                company: 'fem',
+                companyName: '山西菲恩曼科技有限公司',
+                period: '2021年07月 - 2022年04月',
+                type: '已完成',
+                description: '【项目概况】延安新区智慧社区，为延安新区居民老城区提供物业服务和物业缴费服务，为生活提供便利和服务。为其他数据中台提供数据依据，同时对接其他城市服务，更好的为新区居民服务。\n\n【我的责任】1、负责项目整体进度和项目规划；2、负责和其他厂商进行对接和数据对接；3、负责整体产品规划和研发进度规划；4、负责产品整体验收和后期交付。',
+                responsibilities: ['负责项目整体进度和规划', '负责厂商对接和数据对接', '负责产品规划和研发进度', '负责产品验收和交付'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=smart%20community%20platform%20property%20service%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=residential%20service%20portal%20modern%20design&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：智慧社区需求规格', '对接文档：厂商数据对接说明', '验收文档：项目验收报告']
+            },
+            'xian-sports': {
+                name: '西安体育大管家',
+                company: 'fem',
+                companyName: '山西菲恩曼科技有限公司',
+                period: '2021年04月 - 2022年05月',
+                type: '已完成',
+                description: '【项目概况】"西安体育大管家"智慧平台是西安市体育局联合腾讯云全力打造的全民健身运动平台。平台构建四级管理模式，建立市、区、街镇、社区4级管理端口，便于各级管理部门随时调取和掌握本地数据，对全市体育资源、体育信息实现精细化分类和动态实时管理。平台集合赛事服务、场馆预约、国民体质监测、体育资讯、科学指导等多种功能，切实解决群众"去哪健身，和谁健身，如何健身"等问题。\n\n【我的责任】1. 负责日常使用过程中运营侧所提出的需求和优化收集，并反馈到研发团队；2.负责体育局所提出需求的整理和产品设计；3.负责功能研发完成后的验收和部分测试工作；4.负责向体育局等汇报体育大管家功能和培训工作。',
+                responsibilities: ['收集运营侧需求并反馈到研发团队', '整理体育局需求并进行产品设计', '负责功能验收和部分测试', '负责功能汇报和培训工作'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=sports%20management%20platform%20fitness%20portal%20UI&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=sports%20venue%20booking%20system%20modern%20design&image_size=landscape_16_9'
+                ],
+                docs: ['需求文档：运营侧需求汇总', 'PRD文档：体育大管家功能设计', '培训文档：体育局培训手册']
+            },
+            'lanzhong-life': {
+                name: '兰众生活',
+                company: 'lzy',
+                companyName: '山西兰众网络科技有限公司',
+                period: '2019年06月 - 2021年03月',
+                type: '已完成',
+                description: '【项目概况】旨在通过智慧社区的打造，为业主提供更加便捷、优质的服务，让业主在足不出户的情况下，享受到全方位的生活服务。核心服务包括：1.智能物业服务：远程缴纳物业费、报修、投诉等；2.在线购物服务：生鲜食品、日用品、家电等在线购买；3.社区社交服务：线上社区社交平台；4.智能安防服务：智能门禁系统、监控设备、报警器等。\n\n【我的责任】负责兰众云物管前后端各模块的产品设计和原型输出，与设计和研发团队沟通协调，确保项目顺利推进和验收。',
+                responsibilities: ['负责兰众云物管产品设计和原型输出', '与设计团队沟通设计内容', '与研发团队探讨项目可行性', '验收开发模块并提出修改建议'],
+                screenshots: [
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=smart%20community%20life%20platform%20residential%20service&image_size=landscape_16_9',
+                    'https://neeko-copilot.bytedance.net/api/text2image?prompt=property%20management%20app%20modern%20UI&image_size=landscape_16_9'
+                ],
+                docs: ['PRD文档：兰众生活需求规格', '原型设计：云物管产品原型', '验收文档：项目验收报告']
+            }
+        };
+
+        function openCompanyModal(companyId) {
+            const company = companyData[companyId];
+            if (!company) return;
+
+            document.getElementById('companyModalTitle').textContent = company.name;
+            document.getElementById('companyModalBody').innerHTML = `
+                <div class="modal-section">
+                    <div class="modal-info-row">
+                        <div class="modal-info-item"><strong>职位：</strong>${company.position}</div>
+                        <div class="modal-info-item"><strong>薪资：</strong>${company.salary}</div>
+                        <div class="modal-info-item"><strong>地点：</strong>${company.location}</div>
+                        <div class="modal-info-item"><strong>任职时间：</strong>${company.period}</div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">工作描述</h3>
+                    <div class="modal-section-content">${company.description}</div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">主要职责</h3>
+                    <ul class="modal-list">
+                        ${company.achievements.map(a => `<li>${a}</li>`).join('')}
+                    </ul>
+                </div>
+                ${company.projects.length > 0 ? `
+                <div class="modal-section">
+                    <h3 class="modal-section-title">关联项目</h3>
+                    <div class="modal-project-list">
+                        ${company.projects.map(p => `
+                            <div class="modal-project-item" onclick="openProjectModal('${p.id}'); closeCompanyModal();">
+                                <div class="modal-project-item-title">${p.name}</div>
+                                <div class="modal-project-item-date">${p.period}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+            document.getElementById('companyModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompanyModal() {
+            document.getElementById('companyModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openProjectModal(projectId) {
+            const project = projectData[projectId];
+            if (!project) return;
+
+            document.getElementById('projectModalTitle').textContent = project.name;
+            document.getElementById('projectModalBody').innerHTML = `
+                <div class="modal-section">
+                    <div class="modal-info-row">
+                        <div class="modal-info-item"><strong>所属公司：</strong><a href="javascript:void(0)" onclick="closeProjectModal(); openCompanyModal('${project.company}');">${project.companyName}</a></div>
+                        <div class="modal-info-item"><strong>项目周期：</strong>${project.period}</div>
+                        <div class="modal-info-item"><strong>项目状态：</strong><span style="color: ${project.type === '进行中' ? '#34c759' : '#0071e3'}; font-weight: 600;">${project.type}</span></div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">项目介绍</h3>
+                    <div class="modal-section-content">${project.description}</div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">职责描述</h3>
+                    <ul class="modal-list">
+                        ${project.responsibilities.map(r => `<li>${r}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">原型截图</h3>
+                    <div class="screenshots-grid">
+                        ${project.screenshots.map(s => `
+                            <div class="screenshot-item" onclick="openImageModal('${s}'); event.stopPropagation();">
+                                <img src="${s}" alt="截图">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3 class="modal-section-title">相关文档</h3>
+                    <ul class="docs-list">
+                        ${project.docs.map(d => `<li>${d}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('projectModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openImageModal(src) {
+            document.getElementById('modalImage').src = src;
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function filterProjectsByCompany(companyId) {
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                const cardCompany = card.getAttribute('data-company');
+                if (cardCompany === companyId) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function showAllProjects() {
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCompanyModal();
+                closeProjectModal();
+                closeImageModal();
+            }
+        });
+    </script>
+</body>
+</html>
