@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据报送助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="数据报送助手：帮企业按月完成多表数据填报，自动带入可复用信息，提前比对跨表、跨月和累计数据，减少漏填、错填与反复补正。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#0b2029">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+  <link rel="stylesheet" href="../assets/css/data-assistant.css">
+</head>
+<body class="ap-page data-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="ap-hero dr-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">数据报送助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="dr-stage"><i aria-hidden="true"></i>方案设计 / 内部验证</span>
+              <span class="ap-context-pill">连续 7 个月审核通过 · 国家相关补助</span>
+            </div>
+            <h1 id="ap-title">数据报送助手</h1>
+            <p class="ap-hero-lead">帮企业按月完成多表数据填报，自动带入可复用信息，提前比对跨表、跨月和累计数据，减少漏填、错填与反复补正，让每月审核更顺利。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>主要用户</dt><dd>省内民营企业的数据报送人员</dd></div>
+              <div><dt>主案例 / 模块</dt><dd>山西省民营经济一站式综合服务平台 · 运行监测／数据报送</dd></div>
+              <div><dt>关键约束</dt><dd>多表、跨月、累计与凭证逐项比对</dd></div>
+              <div><dt>方案状态</dt><dd>方案设计 / 内部验证</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="数据报送助手示意">
+            <div class="ap-board-top">
+              <span>MONTHLY DATA REPORTING ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>DESIGN / VALIDATING</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM RAW DATA TO REVIEW</p>
+            <h2>多张表，<br>先替企业对一遍。</h2>
+            <p class="ap-board-desc">把图片、表格里的指标带到月报表里，再把跨表、跨月和累计关系提前核对一遍。</p>
+            <div class="ap-board-flow" aria-label="资料识别，图表预填，多表比对，提交审核">
+              <span>资料识别</span>
+              <i aria-hidden="true">→</i>
+              <span>图表预填</span>
+              <i aria-hidden="true">→</i>
+              <span>多表比对</span>
+              <i aria-hidden="true">→</i>
+              <span>提交审核</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 · 业务背景
+         ================================================================= -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">每月报送时，<br><span class="ap-highlight">数据比对往往最花时间。</span></h2>
+            <p>按业务背景，省内民营企业每月通过平台填报各类经营数据，审核通过后连续 7 个月可获得国家相关补助。数据多、指标细，企业每月都要在几张表、几个月和不同凭证之间反复核对。</p>
+          </div>
+        </header>
+
+        <div class="dr-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">重复填报</span>
+            <h3>同一项数据，多张表反复写</h3>
+            <p>每月多张表、多个字段，同一项数据在不同表里重复填写，耗时也容易出现版本不一致。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">数据来源</span>
+            <h3>财务、业务、人事，口径容易对不上</h3>
+            <p>数据分散在不同来源，取数口径不一致时，容易带出错误数据。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">数据比对</span>
+            <h3>跨表、跨月、累计全靠人工看</h3>
+            <p>勾稽关系、同比环比和累计数一项项核对，数据一多就容易看错、算错。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">连续通过</span>
+            <h3>一次退回，可能影响 7 个月进度</h3>
+            <p>填错、漏填或说明不充分会造成审核退回，影响连续 7 个月通过进度和后续补助资格。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">数据报送助手介入</span>
+          <div class="ap-value-flow">
+            <span>读取表样与历史</span><i aria-hidden="true">→</i>
+            <span>识别图片表格</span><i aria-hidden="true">→</i>
+            <span>预填本月报表</span><i aria-hidden="true">→</i>
+            <span>跨表跨月校验</span><i aria-hidden="true">→</i>
+            <span>补正后再校验</span><i aria-hidden="true">→</i>
+            <span>提交平台审核</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 · 使用流程
+         ================================================================= -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">从选本月任务，<br>到更新连续通过进度。</h2>
+            <p>助手负责把资料读进来、把数先对一遍；提交、审核和补助资格仍由企业与主管部门按正式流程完成。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid dr-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg></span></div>
+            <h3>选择本月任务</h3>
+            <p>企业进入平台「数据报送」页面，选择本月填报任务和报表批次。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>读取规则与历史</h3>
+            <p>读取本月表样、指标口径、审核规则，以及上月和历史已审定数据。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span></div>
+            <h3>带入画像与进度</h3>
+            <p>反显平台已有企业画像、上月数据和当前连续通过月份。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span></div>
+            <h3>上传并识别资料</h3>
+            <p>填写数据，或上传图片、表格；助手抽取其中指标并反显到本月报表。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span></div>
+            <h3>多表与跨月校验</h3>
+            <p>检查必填、格式、跨表一致、跨月累计、环比波动和凭证一致性。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span></div>
+            <h3>确认差异与说明</h3>
+            <p>企业逐项确认差异、修改数据、补充材料或填写异常波动原因。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">07</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span></div>
+            <h3>重新校验</h3>
+            <p>修改后可重新校验；问题逐项消除，直到达到可以提交的状态。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">08</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span></div>
+            <h3>企业提交，平台审核</h3>
+            <p>确认无误后由企业本人在平台提交；审核人员审核数据并处理退回补正。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">09</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span></div>
+            <h3>更新进度，下月提醒</h3>
+            <p>审核通过后更新连续通过进度；下月提醒重点核对的指标和历史问题。</p>
+          </li>
+        </ol>
+        <p class="dr-flow-note"><span>异常分支</span>任务未开放 → 提示；缺历史数据 → 补录或转人工；连续通过中断 → 立即提示联系主管部门。</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · 交互 DEMO
+         ================================================================= -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">拿这份 9 月月报，<br>看看哪些数对不上。</h2>
+            <p>沿用前两个助手的晋城制造业小微企业，设定本月为连续第 6 个月填报。左侧是三张月报表和上传资料，右侧是数据报送助手。</p>
+          </div>
+        </header>
+
+        <div class="dr-demo-controls">
+          <div class="dr-scenario-note">
+            <span class="dr-scenario-label">示例填报</span>
+            <span class="dr-scenario-text">2024 年 9 月 · 连续第 6 个月 · 填报人：企业数据报送人员</span>
+          </div>
+          <p class="dr-demo-disclaimer"><span class="dr-demo-dot" aria-hidden="true"></span>字段、数值、校验阈值与补助规则均为演示设定</p>
+        </div>
+
+        <div class="oa-shell dr-shell" id="data-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">山西省民营经济一站式综合服务平台</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span class="dr-chrome-current">运行监测 · 数据报送</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="dr-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <div class="dr-context-bar">
+            <div class="dr-crumb">
+              <span class="dr-report-tag">本月填报</span>
+              <strong>2024 年 9 月民营企业运行数据</strong>
+              <span class="dr-report-sub">晋城市示例精密制造有限公司 · 第 6 个月</span>
+            </div>
+            <div class="dr-overall-status" id="dr-overall-status"><i aria-hidden="true"></i><span id="dr-status-text">待预填</span></div>
+          </div>
+
+          <div class="dr-streak-bar" aria-label="连续审核通过进度">
+            <div class="dr-streak-copy">
+              <span>连续审核通过</span>
+              <strong><b id="dr-streak-count">5</b> / 7 个月</strong>
+            </div>
+            <ol class="dr-streak-dots" id="dr-streak-dots" aria-label="连续通过月份进度"></ol>
+            <p class="dr-streak-note" id="dr-streak-note">连续通过 7 个月后涉及国家相关补助（以主管部门正式口径为准）。</p>
+          </div>
+
+          <div class="dr-workspace">
+            <section class="dr-main" aria-label="本月填报数据表与上传资料">
+              <div class="dr-tabs" role="tablist" aria-label="填报工作区">
+                <button class="dr-tab is-active" id="dr-tab-tables" type="button" role="tab" aria-selected="true" aria-controls="dr-panel-tables" data-dr-tab="tables">本月数据表</button>
+                <button class="dr-tab" id="dr-tab-uploads" type="button" role="tab" aria-selected="false" aria-controls="dr-panel-uploads" data-dr-tab="uploads">上传资料 <span class="dr-tab-count">5</span></button>
+                <span class="dr-tab-note">演示日期 2024-09-25</span>
+              </div>
+
+              <div class="dr-panel" id="dr-panel-tables" role="tabpanel" aria-labelledby="dr-tab-tables">
+                <div class="dr-panel-head">
+                  <div><span class="dr-overline">MONTHLY DATA</span><h3>本月数据表</h3></div>
+                  <p id="dr-table-hint">等待预填：可先查看上传资料，或点击右侧「开始预填」。</p>
+                </div>
+                <div class="dr-company-strip">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg></span>
+                  <div><strong>晋城市示例精密制造有限公司</strong><small>统一社会信用代码 91140500MA0****01X · 晋城市 · 制造业 · 小微企业</small></div>
+                  <em>平台画像</em>
+                </div>
+                <div id="dr-table-sections"></div>
+                <div class="dr-table-foot">
+                  <span>演示表样为简化字段；所有预填值可修改，实际填报字段以平台正式表样为准。</span>
+                </div>
+              </div>
+
+              <div class="dr-panel" id="dr-panel-uploads" role="tabpanel" aria-labelledby="dr-tab-uploads" hidden>
+                <div class="dr-panel-head">
+                  <div><span class="dr-overline">UPLOADED FILES</span><h3>上传资料</h3></div>
+                  <p>支持图片、表格、PDF。助手从上传资料中识别指标，反显到本月数据表。</p>
+                </div>
+                <ul class="dr-upload-list" id="dr-upload-list"></ul>
+                <div class="dr-upload-foot">
+                  <span>演示资料为固定样例，不会读取本地文件，也不会上传到服务器。</span>
+                </div>
+              </div>
+            </section>
+
+            <aside class="dr-assistant" aria-label="数据报送助手对话">
+              <div class="dr-assistant-head">
+                <div class="dr-assistant-id">
+                  <span class="dr-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+                  <div>
+                    <strong>数据报送助手</strong>
+                    <span class="dr-assistant-state"><i aria-hidden="true"></i><span id="dr-assistant-status">在线 · 已读取上月数据</span></span>
+                  </div>
+                </div>
+                <span class="dr-ai-chip">填报预检</span>
+              </div>
+              <div class="dr-chat" id="dr-chat" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>本 Demo 的报表字段、企业数据、上传资料、校验阈值与“连续 7 个月通过后涉及国家相关补助”的进度状态均为演示设定，不代表真实企业数据、官方审核结果或补助资格。实际报送口径、审核规则和补助政策请以主管部门正式通知及平台最新表样为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 · 方案说明
+         ================================================================= -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">填报的依据和边界，<br><span class="ap-highlight">在这里逐项说明。</span></h2>
+            <p>输入、输出、上下文、模型边界、失败兜底与人工确认：助手做提交前的核对，正式审核和补助资格仍由主管部门认定。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>任务与月份</strong>：报送月份、所属批次或填报任务。</li>
+              <li><strong>企业基础画像</strong>：企业名称、统一社会信用代码、注册地区、行业、规模等；平台已有信息直接反显，可调整。</li>
+              <li><strong>本月填报数据</strong>：财务、经营、用工、能耗等月度指标，具体字段以实际报表为准。</li>
+              <li><strong>历史数据</strong>：上月及历史已审定数据、往期报送记录、当前连续审核通过状态。</li>
+              <li><strong>上传资料</strong>：财务报表、纳税凭证、银行流水、工资表、合同发票等，支持图片与表格。</li>
+              <li><strong>系统规则</strong>：指标定义、字段校验规则、表间勾稽关系、审核要点、填报截止时间。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>指标提取与预填</strong>：根据上传资料提取部分指标直接反显；带入企业基础信息、上月数据及可复用字段。</li>
+              <li><strong>本月填报清单</strong>：需要填报哪些指标，每项标为已填写／缺失／待确认。</li>
+              <li><strong>校验结果</strong>：必填与格式、跨表一致、跨月累计、同比环比、填报值与凭证一致性。</li>
+              <li><strong>差异对照</strong>：当前值、上月值、本期累计、凭证值并排展示并标出差异。</li>
+              <li><strong>补正建议</strong>：每个问题对应字段、规则或佐证材料，说明改哪里、补什么数据。</li>
+              <li><strong>提交准备度</strong>：可以提交／需补充数据／有异常待确认／已过填报期，以及连续通过进度。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与资料来源</h3></div>
+            </div>
+            <p>只读取当前企业数据；不编造或自动修改原始数据；没有凭证或历史依据的数字标为「待确认」；旧版本规则不参与校验。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本月指标与规则</strong><small>定义、校验、审核、截止时间</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本月数据与上传资料</strong><small>图片、表格及原始凭证</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本企业历史数据</strong><small>上月／历史已审定、历史退回</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>企业画像与通过进度</strong><small>企业上次图片表格资料</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>助手只做<strong>填报辅助与提交前预检</strong>，不是官方审核结论，也不认定补助资格。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>拆解填报任务，列出指标、附件和时间要求</li>
+                <li>从企业画像和历史数据中带入可复用信息，预填本月报表</li>
+                <li>从图片、表格等上传资料中抽取指标并反显</li>
+                <li>检查漏填、格式、跨表一致、跨月累计、异常波动</li>
+                <li>并排展示差异，指出可能原因和补充材料</li>
+                <li>根据企业填写的原因生成情况说明草稿</li>
+                <li>汇总连续通过进度和本月待确认事项</li>
+                <li>信息缺失或冲突时先追问</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>编造、篡改营业收入、利润、纳税、用工、能耗等数据</li>
+                <li>擅自改动企业已提交或上传的原始材料</li>
+                <li>代替企业提交、补报、确认或盖章</li>
+                <li>保证审核通过或补助到账</li>
+                <li>使用其他企业的经营数据</li>
+                <li>提供超出填报指导范围的法律、税务、审计结论</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>没有依据或置信度不足时：不填入正式字段，标为「待确认」；关键审核口径不明确时转平台审核人员。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">企业信息或必填项缺失</strong><span role="cell">只追问当前报表必需的信息，不自动猜测。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">上传材料无法识别</strong><span role="cell">提示重新上传，或在对应字段手动填写。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">同一指标跨表不一致</strong><span role="cell">并排保留两处原值，说明差异，由企业确认以哪份为准。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">上月累计与本月累计对不上</strong><span role="cell">展示计算过程，标出差异月份和字段，不直接修改历史数。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">数值环比波动过大</strong><span role="cell">标记提示但不直接判错，要求企业填写变动原因。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">缺历史月份数据</strong><span role="cell">无法判断趋势和连续通过进度，提示补录或转人工。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">规则或指标定义更新</strong><span role="cell">切换到最新版本并列出变更字段。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">本月已超过填报期限</strong><span role="cell">标为已截止，不接受可提交结论，提示联系主管部门。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">连续通过状态中断</strong><span role="cell">明确提示可能影响连续月份及补助资格，建议立即转人工核实。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">模型超时／异常</strong><span role="cell">保留已填数据与上传状态，支持重试或转人工。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>企业填报人</span><p>确认每一项数据、口径、佐证材料及情况说明；<strong>最终由企业本人在平台提交</strong>。</p></li>
+              <li><span>企业负责人</span><p>确认异常波动说明、对外报送数据与补助相关事项。</p></li>
+              <li><span>平台审核人员</span><p>审核数据、处理退回补正和边界问题；维护指标口径及校验规则。</p></li>
+              <li><span>AI 定位</span><p>只生成<strong>预填稿、校验提示和补正建议</strong>，不是官方审核结论。</p></li>
+              <li><span>提交动作</span><p>AI 不自动提交或修改历史已审定数据；企业确认后才提交。</p></li>
+              <li><span>修改记录</span><p>每次预检保留版本，便于追溯修改内容；是否留痕按系统要求确定。</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>方案设计与内部验证阶段，重点看企业填报效率、审核通过情况和平台重复沟通成本。</p>
+          </div>
+          <div class="dr-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>企业月度填报平均耗时</h4>
+              <p>资料识别后直接反显，少做重复录入和手工对表。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>漏填、错填导致的退回补正率</h4>
+              <p>提交前先暴露缺项、数据冲突和波动说明不足。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>首次提交通过率</h4>
+              <p>需要改什么、补什么，在提交前一次性看清。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>逾期报送率</h4>
+              <p>填报任务和时间节点前置提醒，减少错过月份。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>平台重复咨询、审核与催报成本</h4>
+              <p>常见口径和问题先由助手解释，人工聚焦异常核实。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 数据报送助手</small></span>
+      </a>
+      <p>交互 Demo 使用演示字段、示例企业与固定资料，不代表真实数据、官方审核结果或补助资格。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <div class="oa-toast" id="dr-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/data-assistant.js"></script>
+</body>
+</html>

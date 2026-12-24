@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>定额用水助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="定额用水助手：帮非居民用水户理清申请要填的内容和要交的材料，也帮城管局把历史用水、经营规模、行业标准和其他信息放在一起核对，给出有依据、可追溯的后续用水量核定建议。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#0a2430">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+  <link rel="stylesheet" href="../assets/css/data-assistant.css">
+  <link rel="stylesheet" href="../assets/css/water-assistant.css">
+</head>
+<body class="ap-page data-page water-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5Z"/><path d="M8.5 15.5a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4M7 18h10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="ap-hero wu-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">定额用水助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="wu-stage"><i aria-hidden="true"></i>方案设计 / 内部验证</span>
+              <span class="ap-context-pill">一个助手 · 两端使用</span>
+            </div>
+            <h1 id="ap-title">定额用水助手</h1>
+            <p class="ap-hero-lead">帮非居民用水户理清申请要填的内容和要交的材料，也帮城管局把历史用水、经营规模、行业标准和其他信息放在一起核对，给出有依据、可追溯的后续用水量核定建议。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>目标用户</dt><dd>非居民用水户经办人；长治市城管局定额核定人员</dd></div>
+              <div><dt>主案例 / 模块</dt><dd>长治市城管非居民用水定额管理平台 · 用户申请／定额核定</dd></div>
+              <div><dt>核定周期</dt><dd>半年一期 · 按业务口径申请或调整</dd></div>
+              <div><dt>方案状态</dt><dd>方案设计 / 内部验证</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="定额用水助手示意">
+            <div class="ap-board-top">
+              <span>WATER QUOTA ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>DESIGN / VALIDATING</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-droplet"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM APPLICATION TO QUOTA</p>
+            <h2>先看历史，<br>再核下半年。</h2>
+            <p class="ap-board-desc">把供水局历史用水、经营规模和用户申请摆在一起，把建议水量算清楚，也把依据说明白。</p>
+            <div class="ap-board-flow" aria-label="用户申请，历史用水，测算建议，核定结果">
+              <span>用户申请</span>
+              <i aria-hidden="true">→</i>
+              <span>历史用水</span>
+              <i aria-hidden="true">→</i>
+              <span>测算建议</span>
+              <i aria-hidden="true">→</i>
+              <span>核定结果</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 · 业务背景
+         ================================================================= -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">用户交一份用水申请，<br><span class="ap-highlight">核定要看历史和依据。</span></h2>
+            <p>按业务背景，长治市城管局依据非居民用水定额管理相关规定，对非居民用水实行定额管理。用户提交申请后，核定要结合供水局提供的历史用水、经营规模、行业参考及其他信息，逐项看、逐项算。</p>
+          </div>
+        </header>
+
+        <div class="dr-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">申请填报</span>
+            <h3>不知道填什么、交什么</h3>
+            <p>不同单位经营规模字段不同，材料要求也多，用户容易漏项，来回补正。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">历史数据</span>
+            <h3>多月、多年用水要汇总</h3>
+            <p>历史水量、峰值、同比环比和上期执行情况散在不同月份，人工翻看耗时。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">核定因素</span>
+            <h3>行业、规模、变化要一起看</h3>
+            <p>申请量是否合理，要结合历史趋势、经营变化、季节和新增用水来看，口径不易统一。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">依据说明</span>
+            <h3>为什么核这个量，要说清楚</h3>
+            <p>核定过程难追溯，用户容易反复问；申请、补正、核定、说明分散，沟通成本高。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">定额用水助手介入</span>
+          <div class="ap-value-flow">
+            <span>用户填写申请</span><i aria-hidden="true">→</i>
+            <span>带入供水局历史</span><i aria-hidden="true">→</i>
+            <span>提交城管局核定</span><i aria-hidden="true">→</i>
+            <span>历史与差异分析</span><i aria-hidden="true">→</i>
+            <span>测算建议</span><i aria-hidden="true">→</i>
+            <span>核定结果与说明</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 · 使用流程
+         ================================================================= -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">从用水户提交，<br>到城管局完成核定。</h2>
+            <p>助手负责把材料理清、把历史算清、把建议和依据摆出来；申请由用户确认提交，正式核定仍由城管局有权限的人员作出。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>用户进入申请</h3>
+            <p>用水户登录平台，选择申请周期与申请类型（首次／延续／调整）。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span></div>
+            <h3>读取规则和画像</h3>
+            <p>读取当前定额规则、平台已有用户信息和经营规模，列出需要填写的项和材料。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span></div>
+            <h3>填写材料并预填</h3>
+            <p>用户填写或上传材料，助手抽取并生成可编辑申请草稿。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span></div>
+            <h3>历史用水预检</h3>
+            <p>汇总供水局历史用水，比较申请量与历史、上年同期和行业参考，提示缺项和异常。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span></div>
+            <h3>用户确认提交</h3>
+            <p>用户根据提示修改、补充或说明，确认无误后提交申请。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span></div>
+            <h3>城管局受理查看</h3>
+            <p>核定人员查看申请、历史用水、经营规模、材料和测算建议。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">07</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span></div>
+            <h3>测算建议与依据</h3>
+            <p>助手展示历史基期、参考值、调整项、建议区间和核定意见草稿。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">08</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span></div>
+            <h3>确认核定或补正</h3>
+            <p>核定人员确认后核定；也可退回补充说明或转复核负责人。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">09</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span></div>
+            <h3>结果、执行与下期沿用</h3>
+            <p>形成核定结果和用户说明，进入后续执行；下期申请沿用历史与核定记录。</p>
+          </li>
+        </ol>
+        <p class="dr-flow-note"><span>异常分支</span>材料缺失 → 引导补正；数据异常 → 核实或转人工；规则更新 → 用最新口径重算；无历史数据 → 按新户规则人工核定。</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · 交互 DEMO
+         ================================================================= -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">用一家长治酒店，<br>走一遍申请和核定。</h2>
+            <p>选取长治市一家非居民用水户作为示例：用户端填写并提交 2025 年下半年用水申请，管理端查看供水局历史用水、核对材料、测算并核定。</p>
+          </div>
+        </header>
+
+        <div class="dr-demo-controls">
+          <div class="dr-scenario-note">
+            <span class="dr-scenario-label">示例申请</span>
+            <span class="dr-scenario-text">2025 年下半年 · 长治市示例酒店有限公司 · 用户端提交 + 管理端核定</span>
+          </div>
+          <p class="dr-demo-disclaimer"><span class="dr-demo-dot" aria-hidden="true"></span>历史用水、行业参考与测算口径均为演示设定</p>
+        </div>
+
+        <div class="oa-shell dr-shell wu-shell" id="water-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">长治市城管非居民用水定额管理平台</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span class="dr-chrome-current">定额用水 · 申请与核定</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="wu-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <div class="dr-context-bar">
+            <div class="dr-crumb">
+              <span class="wu-period-tag">2025 年下半年</span>
+              <strong>非居民用水定额申请与核定</strong>
+              <span class="dr-report-sub">长治市示例酒店有限公司 · 申请编号 CZ-WY-2025-0086</span>
+            </div>
+            <div class="dr-overall-status wu-overall-status" id="wu-overall-status"><i aria-hidden="true"></i><span id="wu-status-text">申请草稿待检查</span></div>
+          </div>
+
+          <div class="wu-mode-bar" id="wu-mode-bar" role="tablist" aria-label="演示视角">
+            <div class="wu-mode-copy"><span>当前视角</span><strong>一个助手，两端使用</strong></div>
+            <div class="wu-mode-switch">
+              <button class="wu-mode-btn is-active" type="button" role="tab" aria-selected="true" data-wu-mode="user">
+                <span class="wu-mode-num">01</span>
+                <span><strong>用户端 · 申请提交</strong><small>填写信息、上传材料、检查并提交</small></span>
+              </button>
+              <button class="wu-mode-btn" type="button" role="tab" aria-selected="false" data-wu-mode="admin">
+                <span class="wu-mode-num">02</span>
+                <span><strong>管理端 · 定额核定</strong><small>历史用水、测算建议与核定决定</small></span>
+              </button>
+            </div>
+            <span class="wu-mode-lock" id="wu-mode-lock">待用户提交后开放核定</span>
+          </div>
+
+          <div class="dr-workspace wu-workspace">
+            <section class="dr-main wu-main" aria-label="定额用水申请与核定工作区">
+              <div class="wu-subtabs" id="wu-subtabs" role="tablist" aria-label="当前视角内容"></div>
+              <div class="dr-panel wu-panel" id="wu-main-panel">
+                <div id="wu-main-content"></div>
+              </div>
+            </section>
+
+            <aside class="dr-assistant wu-assistant" aria-label="定额用水助手对话">
+              <div class="dr-assistant-head">
+                <div class="dr-assistant-id">
+                  <span class="dr-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-droplet"></use></svg></span>
+                  <div>
+                    <strong>定额用水助手</strong>
+                    <span class="dr-assistant-state"><i aria-hidden="true"></i><span id="wu-assistant-status">在线 · 已读取供水局历史用水</span></span>
+                  </div>
+                </div>
+                <span class="dr-ai-chip" id="wu-assistant-chip">申请辅助</span>
+              </div>
+              <div class="dr-chat wu-chat" id="wu-chat" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>本 Demo 的用水户、经营规模、近 24 个月用水、行业参考值、申请数据、材料、测算规则与核定结果均为演示设定，不代表真实企业数据、正式定额标准或行政核定结果。历史用水按“供水局提供”口径展示；实际申请材料、行业定额、测算方法和核定权限以主管部门正式规定及平台最新要求为准。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 · 方案说明
+         ================================================================= -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">申请、测算和核定，<br><span class="ap-highlight">各自的边界写在这里。</span></h2>
+            <p>用户端负责申请和材料，管理端负责测算和核定；助手只做辅助，正式核定、补正和复核仍由有权限的人确认。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>用水户基础信息</strong>：户号、单位名称、统一社会信用代码、地址、行业、联系人等。</li>
+              <li><strong>用水类型与经营规模</strong>：人数／床位／客房数／产量／营业面积等，随单位性质展示不同字段。</li>
+              <li><strong>申请信息</strong>：申请类型（首次核定／延续核定／调整核定等）、申请周期、申请水量、申请理由。</li>
+              <li><strong>历史用水数据</strong>：供水局提供的近 1–3 年逐月用水量、抄表记录、年度合计、峰值与均值。</li>
+              <li><strong>历史定额与执行</strong>：往年核定水量、实际用水量、是否超定额、历史调整记录。</li>
+              <li><strong>申请材料</strong>：营业执照、经营规模证明、新增项目说明、节水设施材料等。</li>
+              <li><strong>审核规则与其他信息</strong>：条例、行业用水定额、核定方法、节水检查、特殊用水、季节和新增减产情况等。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>填报与材料清单</strong>：需要填哪些项、交哪些材料，每项标已具备／缺失／待确认。</li>
+              <li><strong>申请预填稿</strong>：从平台信息和历史申请中提取可复用内容，生成可编辑草稿。</li>
+              <li><strong>历史用水概览</strong>：逐月水量、年度合计、月均、峰值、同比环比、季节变化和上期定额对比。</li>
+              <li><strong>异常提示</strong>：突增骤降、月份缺失、抄表异常、申请量明显偏离历史或行业参考。</li>
+              <li><strong>定额测算建议</strong>：历史基期、计算口径、行业基准、调整项、建议水量或区间及过程。</li>
+              <li><strong>核定依据对照</strong>：每项建议值对应规则、历史数据和材料位置。</li>
+              <li><strong>核定意见、用户说明与记录</strong>：核定水量、周期、依据、限制条件；补正清单、核定记录和版本。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与资料来源</h3></div>
+            </div>
+            <p>只读取当前用户或审核人员授权范围内的数据；不编造历史水量、经营规模或证明材料；规则不明确或数据不足时标「待确认」；旧版本标准不参与核定；最终口径以主管部门最新规定为准。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>条例、定额与规则</strong><small>行业标准、计算方法、版本</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本次申请与材料</strong><small>申请水量、说明、证明材料</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>供水局历史用水</strong><small>逐月水量、历史定额与执行</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>历史核定与其他信息</strong><small>退回、复核、节水、特殊用水</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>助手只做<strong>申请辅助、历史数据梳理和核定建议</strong>；建议水量不是最终结果，疑点不等于违规。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>引导用户填报，生成申请预填稿并检查材料完整性</li>
+                <li>汇总历史用水，计算月均、峰值、同比环比和上期定额差异</li>
+                <li>按规则展示测算过程，给出建议水量或建议区间</li>
+                <li>分析申请量是否明显偏离历史或行业参考，提示可能原因</li>
+                <li>为每个疑点标注规则依据、历史数据和材料位置</li>
+                <li>生成核定意见草稿、补正通知和用户说明稿</li>
+                <li>信息冲突或缺失时追问，对比申请与补正版本</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>编造、篡改用水户信息、历史用水、抄表记录或证明材料</li>
+                <li>代替城管局作出正式定额核定、行政审批、处罚或加价决定</li>
+                <li>代替用户提交虚假材料，或承诺一定通过、一定核到多少水量</li>
+                <li>未经授权读取其他用水户数据或非授权信息</li>
+                <li>擅自修改原始抄表、历史核定或申报数据</li>
+                <li>提供超出用水定额管理范围的法律、税务等专业结论</li>
+                <li>在关键数据无法核实时给出“可以核定”的结论</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>没有依据或置信度不足时：不写入正式核定意见，标「待确认」并保留原始依据；关键口径不明确时由定额核定人员或复核负责人确认。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">无历史数据／历史不足</strong><span role="cell">不用历史值硬算，提示按新户规则处理或转人工核定。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">历史月份缺失／抄表异常</strong><span role="cell">标出缺失月份与异常点，不自动补数或插值，提示核实。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">用水量突然大幅变化</strong><span role="cell">标记提示并要求说明，结合新增、减产、季节、设备等原因判断。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">申请水量明显高于参考</strong><span role="cell">列出差异和可能原因，要求补充依据，不直接通过。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">经营规模缺失／口径冲突</strong><span role="cell">并排列出不同来源数值，由用户确认或人工核实。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">材料无法识别</strong><span role="cell">提示重新上传或人工查看原件，不猜测内容。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">行业归类不确定</strong><span role="cell">标「待确认」，提示选择相近行业或转人工判定。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">定额标准或条例更新</strong><span role="cell">切换最新版本，列出变动项及受影响申请。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">新增项目缺少历史用水</strong><span role="cell">按新建项目／行业定额口径人工核定，不套用无关历史。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">同一用水户多版本申请</strong><span role="cell">以最新提交为主，保留历史版本与补正前后差异。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">申请超出本次受理范围</strong><span role="cell">提示对应受理渠道或转人工，不强行给结论。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">模型超时／异常</strong><span role="cell">保留已填信息和历史汇总，支持重试或人工继续核定。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>用水户经办人</span><p>确认基础信息、经营规模、申请用水量、历史异常说明及全部材料；<strong>最终由用户本人提交</strong>。</p></li>
+              <li><span>城管局核定人员</span><p>确认历史数据、核定依据、建议水量与最终核定意见。</p></li>
+              <li><span>复核负责人</span><p>处理用水量调整幅度较大、新增项目、行业归类争议和特殊用水事项。</p></li>
+              <li><span>AI 定位</span><p>只生成申请预填、历史汇总、疑点提示、测算建议和说明草稿，不自动作出核定决定。</p></li>
+              <li><span>最终核定</span><p>以主管部门正式核定结果为准，AI 不保证申请通过或一定核到多少水量。</p></li>
+              <li><span>操作留痕</span><p>保留申请版本、核定过程、规则依据、经办人与修改记录。</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>方案设计与内部验证阶段，暂无实际量化数据，以下为建议关注的效果指标。</p>
+          </div>
+          <div class="dr-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>用户完成申请的平均耗时</h4>
+              <p>材料清单和预填草稿减少从零整理。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>材料补正次数／补正率</h4>
+              <p>提交前检查缺项与口径冲突。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>单件定额核定平均办理时长</h4>
+              <p>历史数据自动汇总，测算过程直接展示。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>核定依据追溯完整度</h4>
+              <p>建议值对应到历史、规则和材料位置。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>用户重复问“为什么这样核”</h4>
+              <p>结果说明用更直白的话解释依据。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↑</span>
+              <h4>定额核定口径一致性</h4>
+              <p>同一类申请按统一规则展示测算过程。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↑</span>
+              <h4>到期提醒与续核及时率</h4>
+              <p>下期申请沿用历史和上期结果。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↑</span>
+              <h4>超定额、异常用水事项发现率</h4>
+              <p>趋势和同期对比帮助提前发现变化。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 定额用水助手</small></span>
+      </a>
+      <p>交互 Demo 使用示例用水户、历史用水与演示测算口径，不代表真实企业数据、正式定额标准或行政核定结果。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <div class="oa-toast" id="wu-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/water-quota-assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>农事服务助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="农事服务助手：帮屯留农事平台上的农户根据作物、亩数和种植阶段，核对并生成农资采购与农机作业清单，算清大致成本；资金不足时，再对接合适的贷款申请。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#122417">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+  <link rel="stylesheet" href="../assets/css/data-assistant.css">
+  <link rel="stylesheet" href="../assets/css/water-assistant.css">
+  <link rel="stylesheet" href="../assets/css/agri-assistant.css">
+</head>
+<body class="ap-page data-page water-page agri-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 22V10"/><path d="M12 10C12 6 9 3 4 3c0 5 3 7 8 7Z"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7Z"/></symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24"><path d="M3 16v-5h6l2 3h5V7h4v9h1"/><circle cx="7" cy="17" r="3"/><circle cx="18" cy="17" r="2.2"/><path d="M11 11V8H7"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 14v3c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3h-1"/><ellipse cx="15" cy="13" rx="6" ry="3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 8c0-3-2-5-5-5 0 3 2 5 5 5ZM12 8c0-3 2-5 5-5 0 3-2 5-5 5ZM12 13c0-3-2-5-5-5 0 3 2 5 5 5ZM12 13c0-3 2-5 5-5 0 3-2 5-5 5ZM12 18c0-3-2-5-5-5 0 3 2 5 5 5ZM12 18c0-3 2-5 5-5 0 3-2 5-5 5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="ap-hero ag-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">农事服务助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="ag-stage"><i aria-hidden="true"></i>方案设计 / 内部验证</span>
+              <span class="ap-context-pill">屯留农事平台 · 农户端</span>
+            </div>
+            <h1 id="ap-title">农事服务助手</h1>
+            <p class="ap-hero-lead">帮屯留农事平台上的农户根据作物、亩数和种植阶段，核对并生成农资采购与农机作业清单，算清大致成本；资金不足时，再对接合适的贷款申请，把种地前的准备一次理清。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>主要用户</dt><dd>屯留区种植农户、家庭农场、种植合作社、种植大户</dd></div>
+              <div><dt>主案例 / 模块</dt><dd>屯留农事平台 · 农事服务／农资农机订购／金融助农</dd></div>
+              <div><dt>服务衔接</dt><dd>农资商家、农机服务组织、合作金融机构</dd></div>
+              <div><dt>方案状态</dt><dd>方案设计 / 内部验证</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="农事服务助手示意">
+            <div class="ap-board-top">
+              <span>FARM SERVICE ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>DESIGN / VALIDATING</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM LAND TO PREPARATION</p>
+            <h2>种之前，<br>先把账和农事理清。</h2>
+            <p class="ap-board-desc">输入作物和亩数，把农资、农机、成本和资金缺口一起算；钱不够，再把合适的贷款申请接上。</p>
+            <div class="ap-board-flow" aria-label="填写作物，生成清单，匹配订单，测算资金，申请贷款">
+              <span>填写作物</span>
+              <i aria-hidden="true">→</i>
+              <span>生成清单</span>
+              <i aria-hidden="true">→</i>
+              <span>匹配订单</span>
+              <i aria-hidden="true">→</i>
+              <span>测算资金</span>
+              <i aria-hidden="true">→</i>
+              <span>申请贷款</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · 业务背景 -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">农户准备春耕，<br><span class="ap-highlight">先把农资、农机和预算算清。</span></h2>
+            <p>屯留农业农村局建设屯留农事平台，为本地农户提供农事服务。农户输入作物、亩数后，要弄清买什么、用多少、约哪些农机、总共花多少；资金不足时，还要知道能申请什么贷款。</p>
+          </div>
+        </header>
+
+        <div class="dr-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">农资用量</span>
+            <h3>该买多少，心里没底</h3>
+            <p>不同作物、亩数的用量和规格不同，容易多买、少买或买错。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">核对比较</span>
+            <h3>品类多、商家多，难比较</h3>
+            <p>价格、库存、适用作物和替代品分散，逐项核对比价费时间。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">农机衔接</span>
+            <h3>什么时候约什么机器</h3>
+            <p>旋耕、播种、施肥、植保、收获都要卡农时，约晚了容易耽误。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">资金缺口</span>
+            <h3>预算够不够，贷款怎么申请</h3>
+            <p>农资农机加起来缺口多少、缺哪些材料，常常到付款时才发现。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">农事服务助手介入</span>
+          <div class="ap-value-flow">
+            <span>填作物与亩数</span><i aria-hidden="true">→</i>
+            <span>核对现有库存</span><i aria-hidden="true">→</i>
+            <span>生成农资农机清单</span><i aria-hidden="true">→</i>
+            <span>测算成本与缺口</span><i aria-hidden="true">→</i>
+            <span>匹配贷款申请</span><i aria-hidden="true">→</i>
+            <span>农户确认下单</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 使用流程 -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">先填作物和亩数，<br>再生成清单、订单和预算。</h2>
+            <p>助手把用量、价格、库存、农时和资金先理一遍；农资下单、农机预约和贷款申请，最后都要农户本人确认。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span></div>
+            <h3>填写作物与亩数</h3>
+            <p>选择种植季节、作物和面积，填写地块、可投入资金及已有农资库存。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>读取方案与库存</h3>
+            <p>读取当地种植方案、平台农资目录、农机服务和农户已有库存。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span></div>
+            <h3>生成农资采购清单</h3>
+            <p>按亩数计算参考用量，扣除已有库存，列出还需购买的品类、数量和参考价。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-tractor"></use></svg></span></div>
+            <h3>生成农机作业订单</h3>
+            <p>匹配耕整、播种、施肥、植保、收获等作业服务、时间窗口和参考费用。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-coins"></use></svg></span></div>
+            <h3>算清成本与缺口</h3>
+            <p>汇总农资和农机费用，对比可投入资金，算清缺口或结余。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div>
+            <h3>农户确认订单</h3>
+            <p>确认农资采购单和农机预约单草稿后，提交平台商家和服务组织。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">07</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span></div>
+            <h3>匹配贷款产品</h3>
+            <p>资金不足时按缺口和条件匹配贷款产品，生成贷款申请预填草稿。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">08</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></span></div>
+            <h3>提交并跟进进度</h3>
+            <p>农户确认提交贷款申请，查看受理进度；金融机构审核后反馈结果。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">09</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span></div>
+            <h3>农时提醒与下季复用</h3>
+            <p>按农时提醒后续作业，保留订单、服务与贷款记录供下一季使用。</p>
+          </li>
+        </ol>
+        <p class="dr-flow-note"><span>异常分支</span>缺作物／亩数 → 追问；方案不明或疑似药害 → 转农技；缺货／时间冲突 → 给备选；资金不足 → 贷款草稿；贷款未通过 → 调整预算或方案；天气不利 → 调整作业时间。</p>
+      </div>
+    </section>
+
+    <!-- 03 · 交互 DEMO -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">用一季春玉米，<br>把春耕准备走一遍。</h2>
+            <p>以屯留区示例种植户的 2026 年春玉米 80 亩为例。可改作物、亩数和预算，也可调整已有库存；农资、农机和资金缺口会跟着重算。</p>
+          </div>
+        </header>
+
+        <div class="dr-demo-controls">
+          <div class="dr-scenario-note">
+            <span class="dr-scenario-label">示例农事</span>
+            <span class="dr-scenario-text">2026 年春耕 · 屯留区示例种植户 · 春玉米 80 亩</span>
+          </div>
+          <p class="dr-demo-disclaimer"><span class="dr-demo-dot" aria-hidden="true"></span>用量、价格、库存、贷款产品与测算均为演示设定</p>
+        </div>
+
+        <div class="oa-shell dr-shell ag-shell" id="agri-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">屯留农事平台</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span class="dr-chrome-current">农事服务 · 农资农机 · 金融助农</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="ag-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <div class="dr-context-bar">
+            <div class="dr-crumb">
+              <span class="ag-period-tag">2026 年春耕</span>
+              <strong>农事服务 · 农资农机准备</strong>
+              <span class="dr-report-sub">屯留区示例种植户 · 春玉米 80 亩 · 播前准备</span>
+            </div>
+            <div class="dr-overall-status ag-overall-status" id="ag-overall-status"><i aria-hidden="true"></i><span id="ag-status-text">待生成农事清单</span></div>
+          </div>
+
+          <div class="ag-summary-strip" id="ag-summary-strip" aria-label="成本与资金概览"></div>
+
+          <div class="dr-workspace ag-workspace">
+            <section class="dr-main ag-main" aria-label="农事服务准备">
+              <div class="wu-subtabs ag-subtabs" id="ag-subtabs" role="tablist" aria-label="农事准备内容"></div>
+              <div class="dr-panel wu-panel ag-panel" id="ag-main-panel">
+                <div id="ag-main-content"></div>
+              </div>
+            </section>
+
+            <aside class="dr-assistant ag-assistant" aria-label="农事服务助手对话">
+              <div class="dr-assistant-head">
+                <div class="dr-assistant-id">
+                  <span class="dr-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg></span>
+                  <div>
+                    <strong>农事服务助手</strong>
+                    <span class="dr-assistant-state"><i aria-hidden="true"></i><span id="ag-assistant-status">在线 · 已读取春耕方案与库存</span></span>
+                  </div>
+                </div>
+                <span class="dr-ai-chip">农事准备</span>
+              </div>
+              <div class="dr-chat ag-chat" id="ag-chat" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>本 Demo 的农户、地块、农资用量、商品价格、库存、农机服务、贷款产品、利率和审核结果均为演示设定，不代表真实农技方案、平台实时库存／价格或金融机构授信结果。农资用量请以当地农技方案、产品标签和农技人员指导为准；贷款是否批准、额度、利率与期限以合作金融机构最终审核为准。AI 不自动下单、不自动提交贷款。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 方案说明 -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">哪些交给助手，<br><span class="ap-highlight">哪些必须由人确认。</span></h2>
+            <p>从作物亩数到农资农机订单，再到贷款申请，助手负责把信息和依据理清，最终确认仍由农户和相关机构完成。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>农户信息</strong>：姓名／主体名称、联系电话、所在乡镇村、种植地块位置。</li>
+              <li><strong>种植信息</strong>：作物种类、品种（如已选）、种植季节／茬口、面积、地块数量、当前生长阶段。</li>
+              <li><strong>农户现有情况</strong>：已有种子、化肥、农药、地膜等库存；自有农机具；可投入资金。</li>
+              <li><strong>农事需求</strong>：希望购买的农资、需要的农机作业项目、期望作业时间。</li>
+              <li><strong>平台方案与目录</strong>：种植技术方案、推荐用量、农资规格／价格／库存／适用作物、农机服务与收费、贷款产品与条件。</li>
+              <li><strong>历史与辅助信息</strong>：历史订单、采购、地块种植、贷款记录；气象预警、农时提醒等。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>农事需求核对清单</strong>：按作物、亩数、阶段生成农资品类与参考用量，对照已有库存，提示关键农时。</li>
+              <li><strong>农资采购清单</strong>：品名、规格、参考用量、建议数量、适配作物、平台商品、单价、库存、替代品和小计。</li>
+              <li><strong>农机作业订单清单</strong>：作业项目、面积、建议时间窗口、适配机具／服务组织、参考单价和最早可约时间。</li>
+              <li><strong>总成本与资金测算</strong>：农资 + 农机 + 其他费用，对比可投入资金，输出缺口或结余。</li>
+              <li><strong>资金方案</strong>：资金充足无需贷款；不足时匹配产品、额度区间、期限、利率参考、还款估算和所需材料。</li>
+              <li><strong>订单与申请草稿</strong>：农资采购单、农机预约单、贷款申请预填表草稿，由农户确认后分别提交。</li>
+              <li><strong>缺项与风险提示、来源依据、订单与服务记录</strong>：问题对应规则与材料；保留状态和版本。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与资料来源</h3></div>
+            </div>
+            <p>按当前有效农时与平台目录计算；不编造农资用量、库存、价格、补贴或贷款政策；规则或产品不明确时标「待确认」；过期价格和旧版农技方案不参与测算。只读取当前农户授权数据。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>农技方案与农时</strong><small>用量建议、施肥、植保、注意事项</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>平台农资目录</strong><small>规格、价格、库存、适配作物</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>农机与金融产品</strong><small>服务时间、收费、贷款条件</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>本农户数据</strong><small>作物亩数、库存、预算、历史记录</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>助手只做<strong>农事准备建议和平台撮合辅助</strong>，不替代农技诊断，不保证产量、价格、服务时间或贷款通过。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>按作物、亩数和阶段，依据平台农技方案生成农资参考用量</li>
+                <li>对照已有库存，算出还需采购数量</li>
+                <li>生成农资采购清单和农机作业订单草稿</li>
+                <li>比较平台农资／农机服务价格、规格、库存和时间</li>
+                <li>汇总预计成本，计算资金缺口</li>
+                <li>按缺口和条件匹配贷款产品，预填申请并估算还款</li>
+                <li>提示缺项、库存不足、时间冲突、用量异常和材料缺失</li>
+                <li>用农户能听懂的话解释买什么、花多少、缺多少钱</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>无农技方案依据擅自给出农药、化肥具体用量或病虫害诊断结论</li>
+                <li>编造农资库存、价格、农机能力或贷款产品信息</li>
+                <li>代替农户下单、付款、提交贷款申请或签署合同</li>
+                <li>保证产量、收益、价格、农机按时到位或贷款一定通过</li>
+                <li>代替农业农村局、农技人员、金融机构或商家作审批、诊断、授信决定</li>
+                <li>引导农户超过实际资金缺口过度借贷</li>
+                <li>读取其他农户信息或未经授权数据</li>
+                <li>提供超出农事服务范围的金融、法律、税务专业结论</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>没有依据或置信度不足时：不写入正式清单，标「待确认」；作物方案、用量、病虫害或贷款资格不明确时转农技人员／平台客服／金融机构。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">未填写作物或亩数</strong><span role="cell">追问必要信息，不凭空生成清单。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">亩数／地块信息冲突</strong><span role="cell">按地块列出差异，由农户确认后再计算。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">作物／阶段无对应方案</strong><span role="cell">不编造用量，提示转农技人员或人工处理。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">农户库存不清</strong><span role="cell">可先按零库存试算并标注，或请农户填写后重算。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">农资缺货／规格不匹配</strong><span role="cell">给出可替代商品或补货提示，不擅自替换。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">农药／肥料与作物不匹配</strong><span role="cell">明确风险提示并暂停该组合，转农技确认。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">农机时间冲突／机具不足</strong><span role="cell">给出备选日期／服务组织，或提示人工协调。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">预算未填写</strong><span role="cell">标「待确认」，先展示总成本；不自动推荐贷款。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">资金不足</strong><span role="cell">按缺口匹配贷款产品草稿，提示以正式审核为准。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">贷款产品可能不满足条件</strong><span role="cell">说明不匹配项，推荐其他产品或人工咨询。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">价格、库存或利率更新</strong><span role="cell">使用最新数据，提示下单／审批时可能有差异。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">极端天气／农时紧张</strong><span role="cell">提示调整作业时间，必要时转农技／农机人员确认。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">下单、支付或申请失败</strong><span role="cell">保留草稿与已选清单，支持重试或人工处理。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">模型超时／异常</strong><span role="cell">保留作物、亩数和选择，支持重试。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>农户</span><p>确认作物、亩数、地块、库存、预算、清单、作业时间与贷款申请；<strong>最终由本人下单、付款和提交贷款</strong>。</p></li>
+              <li><span>农技人员／农事服务员</span><p>确认农技方案、用量、作物适配和异常情况处理。</p></li>
+              <li><span>农资商家／农机服务组织</span><p>确认库存、价格、接单能力与作业时间。</p></li>
+              <li><span>合作金融机构</span><p>审核贷款申请，决定是否放款、额度、利率与期限。</p></li>
+              <li><span>平台运营／农业农村局</span><p>维护农技方案、商家与服务机构目录、价格和贷款产品信息。</p></li>
+              <li><span>AI 定位</span><p>只生成农事清单、匹配建议、成本与贷款申请草稿，<strong>不自动下单、不自动放款</strong>。</p></li>
+              <li><span>操作留痕</span><p>保留报价、订单草稿、农机预约、贷款申请和修改记录。</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>方案设计与内部验证阶段，暂无实际量化数据，以下为建议关注的效果指标。</p>
+          </div>
+          <div class="dr-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>农户完成农资农机准备的平均耗时</h4>
+              <p>清单直接生成，少跑几趟、少问几家。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>农资错买／重复购买／漏买</h4>
+              <p>按亩数算用量，已有库存先核对。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-coins"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>预算偏差与单亩成本不透明</h4>
+              <p>农资农机分开算，缺口提前看到。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-tractor"></use></svg></span>
+              <span class="ap-metric-arrow ap-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>农机作业供需匹配和按时到位率</h4>
+              <p>按农时窗口约机具，少临时找农机。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>贷款申请材料补正次数</h4>
+              <p>缺口、额度和材料先预填清楚。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>发现缺口到完成贷款申请的时间</h4>
+              <p>测完成本就能接着生成申请草稿。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+              <span class="ap-metric-arrow ap-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>平台农资／农机订单转化率</h4>
+              <p>清单、订单和资金方案连在一起。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>买什么、花多少、找谁办的咨询量</h4>
+              <p>清单和说明让农户先看明白。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 农事服务助手</small></span>
+      </a>
+      <p>交互 Demo 使用示例农户、演示用量价格与贷款产品，不代表真实农技方案、交易或授信结果。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <div class="oa-toast" id="ag-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/agri-service-assistant.js"></script>
+</body>
+</html>

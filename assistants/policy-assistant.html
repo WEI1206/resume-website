@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政策解读助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="政策解读助手：用自然语言问政策，基于官方政策原文给出是否能报、申报条件、材料清单、截止时间与原文依据。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#0b1f28">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+  <link rel="stylesheet" href="../assets/css/policy-assistant.css">
+</head>
+<body class="ap-page policy-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="ap-hero pa-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">政策解读助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="pa-stage"><i aria-hidden="true"></i>内部验证中</span>
+              <span class="ap-context-pill">客户沟通阶段</span>
+            </div>
+            <h1 id="ap-title">政策解读助手</h1>
+            <p class="ap-hero-lead">用自然语言问政策，基于官方政策原文给出“是否能报、要满足什么条件、准备什么材料、什么时候截止”的解读，并标注原文依据。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>主要用户</dt><dd>企业负责人、企业经办人</dd></div>
+              <div><dt>主案例 / 模块</dt><dd>山西省民营经济一站式综合服务平台 · 政策服务／政策检索</dd></div>
+              <div><dt>服务对象</dt><dd>中小微企业与民营企业；平台政策专员</dd></div>
+              <div><dt>方案状态</dt><dd>内部验证中 / 客户沟通</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="政策解读助手示意">
+            <div class="ap-board-top">
+              <span>POLICY INTERPRETATION ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>VALIDATING</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM POLICY TO ACTION</p>
+            <h2>政策原文，<br>解读清楚。</h2>
+            <p class="ap-board-desc">从“能不能报”到“要准备什么”，每一条结论都尽可能回溯到原文。</p>
+            <div class="ap-board-flow" aria-label="企业问题，条件匹配，原文依据">
+              <span>企业问题</span>
+              <i aria-hidden="true">→</i>
+              <span>条件匹配</span>
+              <i aria-hidden="true">→</i>
+              <span>原文依据</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 · 业务背景
+         ================================================================= -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">企业查政策时，<br><span class="ap-highlight">通常会卡在这三个地方。</span></h2>
+            <p>政策原文长、术语多，申报条件、材料与时限又分散在多个文件里。政策解读助手把企业情况和官方政策逐条对照，给出匹配理由、材料清单与原文依据，减少重复咨询，也降低漏看、错过申报期的风险。</p>
+          </div>
+        </header>
+
+        <div class="ap-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">企业侧</span>
+            <h3>原文难懂，不知道哪条适用</h3>
+            <p>政策文件长、术语多，企业很难快速判断自己属于哪类支持对象、究竟能申报哪一条。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">准备侧</span>
+            <h3>条件、材料、时限分散</h3>
+            <p>申报条件、材料清单和截止时间分散在多个通知里，反复查找核对，容易漏看或错过申报期。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">平台侧</span>
+            <h3>重复咨询，口径不易统一</h3>
+            <p>政策服务人员重复回答相似问题；政策版本更新后，新老口径也容易混用。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">政策解读助手介入</span>
+          <div class="ap-value-flow">
+            <span>听懂问题</span><i aria-hidden="true">→</i>
+            <span>追问画像</span><i aria-hidden="true">→</i>
+            <span>检索政策</span><i aria-hidden="true">→</i>
+            <span>条件匹配</span><i aria-hidden="true">→</i>
+            <span>原文引用</span><i aria-hidden="true">→</i>
+            <span>去申报 / 转人工</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 · 使用流程
+         ================================================================= -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">一次政策咨询，<br>具体会怎么走。</h2>
+            <p>不直接甩出一堆政策。先听懂企业情况、补齐关键条件，再用有效政策原文做匹配和解释。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span></div>
+            <h3>进入政策服务</h3>
+            <p>企业进入平台「政策服务／政策检索」页面，点击右侧「政策解读助手」。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span></div>
+            <h3>自然语言提问</h3>
+            <p>直接描述企业情况和想了解的方向，例如所在地区、行业、规模与设备更新需求。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span></div>
+            <h3>追问关键条件</h3>
+            <p>识别地区、行业、规模、成立年限、资质等画像；关键信息不足时只追问最关键的一两项。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>检索有效政策</h3>
+            <p>读取经审核的政策原文，校验发布日期、有效期与当前日期，已过期的政策不进入推荐。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span></div>
+            <h3>输出引用解读</h3>
+            <p>逐项对照条件，给出结论、匹配理由、申报条件、材料清单、时限与原文引用。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            <h3>去申报或转人工</h3>
+            <p>保存材料清单、前往项目申报模块，或转平台政策专员；平台根据反馈补充政策库。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · 交互 DEMO
+         ================================================================= -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">拿一家晋城制造业<br>小微企业试一遍。</h2>
+            <p>按“企业描述 → 追问补充 → 政策匹配 → 原文引用 → 材料清单 → 去申报／转人工”路径模拟。左侧为政策库与企业画像，右侧为政策解读助手。</p>
+          </div>
+        </header>
+
+        <div class="pa-demo-controls">
+          <div class="pa-scenario-note">
+            <span class="pa-scenario-label">演示场景</span>
+            <span class="pa-scenario-text">晋城注册 · 制造业 · 小微企业 · 成立 3 年 · 员工 80 人</span>
+          </div>
+          <p class="pa-demo-disclaimer"><span class="pa-demo-dot" aria-hidden="true"></span>使用平台公开政策汇编快照 · 演示日期 2024-09-25</p>
+        </div>
+
+        <div class="oa-shell pa-shell" id="policy-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">晋城市企业服务平台</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span>政策服务</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="pa-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <div class="pa-workspace">
+            <section class="pa-side" aria-label="政策库快照与当前企业画像">
+              <div class="pa-side-head">
+                <div>
+                  <p class="pa-overline">POLICY SERVICE</p>
+                  <h3>政策服务 <span>/</span> 政策检索</h3>
+                </div>
+                <div class="pa-demo-date"><span>演示日期</span><strong>2024-09-25</strong></div>
+              </div>
+              <p class="pa-side-desc">政策库快照来自平台公开的《工信领域惠企政策汇编（改订）》。点击任意政策可查看原文依据。</p>
+
+              <section class="pa-profile" aria-labelledby="pa-profile-title">
+                <div class="pa-side-title">
+                  <h4 id="pa-profile-title">企业画像</h4>
+                  <span id="pa-profile-hint">等待企业描述…</span>
+                </div>
+                <div class="pa-profile-chips" id="pa-profile-chips"></div>
+              </section>
+
+              <section class="pa-library" aria-labelledby="pa-library-title">
+                <div class="pa-side-title">
+                  <h4 id="pa-library-title">政策库快照</h4>
+                  <span>2 份相关文件</span>
+                </div>
+                <div class="pa-doc-list">
+                  <button class="pa-doc-card" type="button" data-source="tech">
+                    <span class="pa-doc-top">
+                      <span class="pa-doc-status pa-doc-status--open">可申报</span>
+                      <span class="pa-doc-no">晋工信投资字〔2024〕193号</span>
+                    </span>
+                    <strong>山西省技术改造专项资金项目申报</strong>
+                    <span class="pa-doc-meta">发布 2024-09-20 · 截止 2024-10-31</span>
+                    <span class="pa-doc-arrow" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg>查看原文依据</span>
+                  </button>
+                  <button class="pa-doc-card pa-doc-card--expired" type="button" data-source="device">
+                    <span class="pa-doc-top">
+                      <span class="pa-doc-status pa-doc-status--expired">已截止</span>
+                      <span class="pa-doc-no">晋工信投资函〔2024〕58号</span>
+                    </span>
+                    <strong>山西省制造业领域设备更新奖励资金（第三批）</strong>
+                    <span class="pa-doc-meta">发布 2024-07-01 · 截止 2024-07-20</span>
+                    <span class="pa-doc-arrow" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg>查看原文依据</span>
+                  </button>
+                </div>
+              </section>
+
+              <div class="pa-side-foot">
+                <span>政策原文来自晋城市企业服务平台公开政策汇编</span>
+                <a href="https://jcsqyfwpt.jcgov.gov.cn/zcfw" target="_blank" rel="noopener noreferrer">平台政策服务 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              </div>
+            </section>
+
+            <aside class="pa-assistant" aria-label="政策解读助手对话">
+              <div class="pa-assistant-head">
+                <div class="pa-assistant-id">
+                  <span class="pa-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                  <div>
+                    <strong>政策解读助手</strong>
+                    <span class="pa-assistant-state"><i aria-hidden="true"></i><span id="pa-assistant-status">在线 · 已加载政策库快照</span></span>
+                  </div>
+                </div>
+                <span class="pa-ai-chip">解读参考</span>
+              </div>
+              <div class="pa-chat" id="pa-chat" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>演示日期为 <strong>2024-09-25</strong>，知识库快照取自晋城市企业服务平台公开的<a href="https://jcsqyfwpt.jcgov.gov.cn/zcfw" target="_blank" rel="noopener noreferrer">政策服务</a>栏目及《工信领域惠企政策汇编（改订）》（晋城市工业和信息化局，2024年9月）<a href="https://jcsqyfwpt.jcgov.gov.cn/uploads/3c8b4d86a547d89f2408e790d54c82c8/%e5%b7%a5%e4%bf%a1%e9%a2%86%e5%9f%9f%e6%83%a0%e4%bc%81%e6%94%bf%e7%ad%96%e6%b1%87%e7%bc%96%ef%bc%88%e6%94%b9%e5%88%a0%ef%bc%89.pdf" target="_blank" rel="noopener noreferrer">PDF 原文</a>。实际政策与申报状态请以平台最新通知为准；交互过程不会保存企业数据。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 · 方案说明
+         ================================================================= -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">输入、输出、能力边界，<br><span class="ap-highlight">还有失败时怎么处理。</span></h2>
+            <p>输入、输出、上下文、模型边界、失败兜底与人工确认，围绕“有依据、可追溯、不越权”来设计。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>自然语言问题</strong>：企业直接描述自身情况和想了解的政策方向。</li>
+              <li><strong>可选企业画像</strong>：所在地区、行业、企业规模、成立年限、已有资质（高新技术企业、专精特新等）、意向方向。</li>
+              <li><strong>可选追问</strong>：围绕某条政策继续问“我这种情况符合吗”“需要准备什么材料”。</li>
+              <li><strong>系统输入</strong>：经审核的政策原文、申报指南、通知公告、有效期限。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>直接结论</strong>：可能符合／部分符合／暂不符合／暂未匹配到政策。</li>
+              <li><strong>适用政策清单</strong>：政策名称、发布部门、发布日期、申报状态。</li>
+              <li><strong>匹配理由</strong>：哪些条件命中，哪些还需要确认。</li>
+              <li><strong>申报条件</strong>：逐条列出条件及对应原文依据。</li>
+              <li><strong>材料清单、时间与入口</strong>：申报材料、截止时间、申报渠道与办理流程。</li>
+              <li><strong>引用来源与不确定项</strong>：政策条款、原文链接、待确认事项及沟通方式。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与资料来源</h3></div>
+            </div>
+            <p>回答只基于政策库中的有效原文，没有原文依据的内容不编造。资料由平台政策专员维护更新，旧版本不参与推荐；当前日期用于判断政策与申报是否仍有效。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>当前问题与追问</strong><small>本次会话</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>企业自述画像</strong><small>地区、行业、规模、资质</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>官方政策原文</strong><small>细则、申报通知、申报指南</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>当前日期与版本</strong><small>校验有效期，过滤旧版本</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>AI 输出是<strong>政策解读与申报准备参考</strong>，不是官方审核结果，也不替代主管部门的最终解释。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>总结政策要点、解释专业术语</li>
+                <li>把企业描述与政策条件逐项对照</li>
+                <li>输出匹配原因、条件清单、材料清单和申报流程</li>
+                <li>对比不同政策的适用对象和申报要求</li>
+                <li>信息不足时先追问，例如“是否已取得高新技术企业资质？”</li>
+                <li>明确标注引用条款和不确定项</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>编造政策名称、补贴金额、申报条件、截止时间或材料要求</li>
+                <li>脱离原文做政策承诺</li>
+                <li>保证申报成功、补贴到账或审核通过</li>
+                <li>替代主管部门作最终政策解释</li>
+                <li>提供超出政策解读范围的法律、税务等专业结论</li>
+                <li>代替企业提交申报或自动填报送审</li>
+                <li>未经授权读取或使用其他企业数据</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>没有依据或置信度不足时：不输出确定性结论，提示“暂未找到明确政策依据”，建议补充信息或转人工。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">暂无匹配政策</strong><span role="cell">说明未在政策库中找到明确适用政策，不硬推；建议补充行业、地区或转人工。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">企业信息缺失</strong><span role="cell">只追问最关键的一两项，不替用户假设规模、资质或注册地。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">政策已过期</strong><span role="cell">标记为已失效，不进入推荐结果。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">多个版本冲突</strong><span role="cell">优先展示当前有效版本，标注版本日期与差异；无法判断时提示以主管部门解释为准。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">原文引用缺失</strong><span role="cell">该条结论不输出，标为无法核实并建议转人工。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">政策更新未同步</strong><span role="cell">提示政策库更新时间，建议以官方最新公告为准。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">问题超出范围</strong><span role="cell">明确说明不提供法律、税务结论，建议咨询主管部门或拨打 12345。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">模型超时／异常</strong><span role="cell">保留已输入问题，提示重试或转人工。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>企业用户</span><p><strong>确认自身企业画像和问题</strong>；申报前自行复核条件、材料与时限，自行跳转到项目申报模块进行申报。</p></li>
+              <li><span>平台专员</span><p>维护政策原文和版本，处理“转人工”问题，抽检高风险或低置信度回答。</p></li>
+              <li><span>AI 定位</span><p>只生成<strong>政策解读与申报准备参考</strong>，不是官方审核结果。</p></li>
+              <li><span>最终申报</span><p>仍通过原官方渠道，由企业确认后提交。</p></li>
+              <li><span>转办与联系</span><p><strong>人工转办入口和政府工作人员联系方式在回答底部始终可见。</strong></p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>内部验证阶段重点关注五个方向：企业查政策更快，平台答得更加一致，政策服务从“找到”走向“能报”。</p>
+          </div>
+          <div class="pa-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>企业查找、理解政策时间</h4>
+              <p>从翻文件、问熟人，变为自然语言提问并查看原文依据。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>重复性政策咨询量</h4>
+              <p>高频、口径明确的问题先由助手回答，人工聚焦复杂事项。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>政策答案引用可追溯率</h4>
+              <p>结论尽量对应到政策名称、具体条款与原文出处。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>一次咨询解决率</h4>
+              <p>一次对话补齐条件、材料与办理入口，减少反复询问。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>政策解读到申报转化率</h4>
+              <p>从“看懂了”继续走到“去申报”，形成可追踪的下一步。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 政策解读助手</small></span>
+      </a>
+      <p>交互 Demo 使用公开政策汇编快照与示例企业画像，不代表官方审核结果。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <!-- Policy source modal -->
+  <div class="pa-source-modal" id="pa-source-modal" hidden>
+    <div class="pa-source-backdrop" data-close-source></div>
+    <div class="pa-source-dialog" role="dialog" aria-modal="true" aria-labelledby="pa-source-title" tabindex="-1">
+      <button class="pa-source-close" id="pa-source-close" type="button" aria-label="关闭原文依据">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="pa-source-kicker">POLICY SOURCE · 原文依据</p>
+      <h3 id="pa-source-title"></h3>
+      <p class="pa-source-meta" id="pa-source-meta"></p>
+      <div class="pa-source-excerpts" id="pa-source-excerpts"></div>
+      <div class="pa-source-foot">
+        <span>来源：晋城市企业服务平台公开政策汇编</span>
+        <a id="pa-source-link" href="#" target="_blank" rel="noopener noreferrer">打开官方汇编 PDF ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="oa-toast" id="pa-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/policy-assistant.js"></script>
+</body>
+</html>

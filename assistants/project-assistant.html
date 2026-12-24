@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目申报助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="项目申报助手：接在政策解读之后，基于申报指南、企业信息和申报材料，生成申报清单、预填表单和预审意见，减少漏填漏交和反复补正。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#102621">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+  <link rel="stylesheet" href="../assets/css/project-assistant.css">
+</head>
+<body class="ap-page project-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 13l2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="ap-hero pr-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">项目申报助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="pr-stage"><i aria-hidden="true"></i>方案设计 / 内部验证</span>
+              <span class="ap-context-pill">接在政策解读之后</span>
+            </div>
+            <h1 id="ap-title">项目申报助手</h1>
+            <p class="ap-hero-lead">接在政策解读之后，基于申报指南、企业信息和申报材料，生成申报清单、预填表单和预审意见，帮企业把材料备齐、把表填对，减少漏填漏交和反复补正。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>主要用户</dt><dd>企业负责人、企业经办人</dd></div>
+              <div><dt>主案例 / 模块</dt><dd>山西省民营经济一站式综合服务平台 · 项目申报／惠企申报</dd></div>
+              <div><dt>服务对象</dt><dd>中小微企业与民营企业；平台项目申报专员</dd></div>
+              <div><dt>方案状态</dt><dd>方案设计 / 内部验证</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="项目申报助手示意">
+            <div class="ap-board-top">
+              <span>PROJECT APPLICATION ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>DESIGN / VALIDATING</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM POLICY TO APPLICATION</p>
+            <h2>表先填对，<br>材料再备齐。</h2>
+            <p class="ap-board-desc">从政策匹配往下接一步：把企业信息带进来，把缺的材料和填错的数提前找出来。</p>
+            <div class="ap-board-flow" aria-label="带入画像，预填表单，材料预审，去申报">
+              <span>带入画像</span>
+              <i aria-hidden="true">→</i>
+              <span>预填表单</span>
+              <i aria-hidden="true">→</i>
+              <span>材料预审</span>
+              <i aria-hidden="true">→</i>
+              <span>去申报</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 · 业务背景
+         ================================================================= -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">企业准备申报材料时，<br><span class="ap-highlight">常遇到的几个麻烦。</span></h2>
+            <p>政策解读助手已经回答了“能不能报、要准备什么”。到了项目申报环节，企业还要重复填企业信息、翻指南、凑附件、核对数字。项目申报助手接在中间，把预填、自查、材料检查和补正建议一次做完。</p>
+          </div>
+        </header>
+
+        <div class="pr-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">重复填报</span>
+            <h3>同一家企业，反复填</h3>
+            <p>每报一个项目，项目单位、信用代码、联系人等信息都要重新填一遍。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">材料准备</span>
+            <h3>附件多，容易漏、容易错</h3>
+            <p>格式、时效、盖章、金额和数据前后对不上，常常到预审才发现。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">资格判断</span>
+            <h3>不确定自己够不够条件</h3>
+            <p>条件散在指南里，哪些已满足、哪些还需补充说明，企业拿不准。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">平台预审</span>
+            <h3>重复答疑，退回补正成本高</h3>
+            <p>平台人员反复回答相似问题，人工预审和一轮轮补正耗时耗力。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">项目申报助手介入</span>
+          <div class="ap-value-flow">
+            <span>选申报项目</span><i aria-hidden="true">→</i>
+            <span>带入企业画像</span><i aria-hidden="true">→</i>
+            <span>预填申报表</span><i aria-hidden="true">→</i>
+            <span>查缺件与冲突</span><i aria-hidden="true">→</i>
+            <span>补正后再预审</span><i aria-hidden="true">→</i>
+            <span>企业去申报</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 · 使用流程
+         ================================================================= -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">一次项目申报，<br>大概要走这几步。</h2>
+            <p>项目申报助手不替企业做决定，也不替企业点提交。它负责把资料整理好、把问题提前列出来，最后的确认和提交仍然由企业完成。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span></div>
+            <h3>选择申报项目</h3>
+            <p>企业进入平台「项目申报」页面，或从政策解读助手点击「去申报」，选择项目与批次。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>读取指南与画像</h3>
+            <p>助手读取申报指南、表样和材料清单；平台内已有企业画像直接反显，可调整。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span></div>
+            <h3>上传并确认材料</h3>
+            <p>企业上传营业执照、财务报表、备案文件、合同发票等；缺失关键信息时逐项追问。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span></div>
+            <h3>预填申报表草稿</h3>
+            <p>从企业画像与材料中抽取字段，生成可编辑草稿；没有依据的数字和内容不自动补写。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span></div>
+            <h3>资格与材料预审</h3>
+            <p>逐项检查申报条件、缺件、格式、过期，以及金额和时间线是否一致，列出修改建议。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div>
+            <h3>补正后重新预审</h3>
+            <p>企业改完重新预审；确认无误后跳转官方申报入口，仍解决不了的问题转平台项目专员。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · 交互 DEMO
+         ================================================================= -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">拿这家晋城小微企业，<br>把预审流程走一遍。</h2>
+            <p>沿用政策解读助手的晋城制造业小微企业，继续申报「山西省技术改造专项资金项目」。左侧是申报表和材料，右侧是项目申报助手。</p>
+          </div>
+        </header>
+
+        <div class="pr-demo-controls">
+          <div class="pr-scenario-note">
+            <span class="pr-scenario-label">示例申报</span>
+            <span class="pr-scenario-text">山西省技术改造专项资金项目 · 数字化智能化改造专项 · 智能化升级</span>
+          </div>
+          <p class="pr-demo-disclaimer"><span class="pr-demo-dot" aria-hidden="true"></span>企业、项目与金额均为演示数据 · 指南快照 2024-09</p>
+        </div>
+
+        <div class="oa-shell pr-shell" id="project-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">山西省民营经济一站式综合服务平台</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span class="pr-chrome-current">项目申报</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="pr-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <div class="pr-context-bar">
+            <div class="pr-project-crumb">
+              <span class="pr-project-tag">当前申报</span>
+              <strong>山西省技术改造专项资金项目</strong>
+              <span class="pr-project-sub">数字化智能化改造专项 · 智能化升级</span>
+            </div>
+            <div class="pr-overall-status" id="pr-overall-status"><i aria-hidden="true"></i><span id="pr-status-text">待预填</span></div>
+          </div>
+
+          <div class="pr-workspace">
+            <section class="pr-main" aria-label="申报表草稿与申报材料">
+              <div class="pr-tabs" role="tablist" aria-label="申报工作区">
+                <button class="pr-tab is-active" id="pr-tab-form" type="button" role="tab" aria-selected="true" aria-controls="pr-panel-form" data-pr-tab="form">申报表草稿</button>
+                <button class="pr-tab" id="pr-tab-materials" type="button" role="tab" aria-selected="false" aria-controls="pr-panel-materials" data-pr-tab="materials">申报材料 <span class="pr-tab-count" id="pr-material-badge">5 / 8</span></button>
+                <span class="pr-tab-note">演示日期 2024-09-25</span>
+              </div>
+
+              <div class="pr-panel pr-panel--form" id="pr-panel-form" role="tabpanel" aria-labelledby="pr-tab-form">
+                <div class="pr-panel-head">
+                  <div><span class="pr-overline">APPLICATION DRAFT</span><h3>申报表草稿</h3></div>
+                  <p id="pr-form-hint">平台画像已带入，项目信息等待预填。</p>
+                </div>
+                <div id="pr-form-sections"></div>
+                <div class="pr-conflict" id="pr-conflict" hidden></div>
+                <div class="pr-form-foot">
+                  <span>带 * 为指南字段；所有预填内容均可修改，提交前请企业确认。</span>
+                  <a href="https://jcsqyfwpt.jcgov.gov.cn/uploads/3c8b4d86a547d89f2408e790d54c82c8/%e5%b7%a5%e4%bf%a1%e9%a2%86%e5%9f%9f%e6%83%a0%e4%bc%81%e6%94%bf%e7%ad%96%e6%b1%87%e7%bc%96%ef%bc%88%e6%94%b9%e5%88%a0%ef%bc%89.pdf#page=47" target="_blank" rel="noopener noreferrer">查看申报指南原文 ↗</a>
+                </div>
+              </div>
+
+              <div class="pr-panel pr-panel--materials" id="pr-panel-materials" role="tabpanel" aria-labelledby="pr-tab-materials" hidden>
+                <div class="pr-panel-head">
+                  <div><span class="pr-overline">MATERIAL CHECKLIST</span><h3>申报材料</h3></div>
+                  <p>对照申报指南整理的 8 项材料，点击「模拟上传」查看补正后的变化。</p>
+                </div>
+                <ul class="pr-material-list" id="pr-material-list"></ul>
+                <div class="pr-material-foot">
+                  <span>材料要求整理自汇编第 39–41、73–75 页；演示上传不会读取本地文件。</span>
+                </div>
+              </div>
+            </section>
+
+            <aside class="pr-assistant" aria-label="项目申报助手对话">
+              <div class="pr-assistant-head">
+                <div class="pr-assistant-id">
+                  <span class="pr-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+                  <div>
+                    <strong>项目申报助手</strong>
+                    <span class="pr-assistant-state"><i aria-hidden="true"></i><span id="pr-assistant-status">在线 · 已读取申报指南</span></span>
+                  </div>
+                </div>
+                <span class="pr-ai-chip">预审参考</span>
+              </div>
+              <div class="pr-chat" id="pr-chat" aria-live="polite"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>Demo 中的指南与材料要求来自晋城市企业服务平台公开的<a href="https://jcsqyfwpt.jcgov.gov.cn/zcfw" target="_blank" rel="noopener noreferrer">政策服务</a>栏目及《工信领域惠企政策汇编（改订）》（晋城市工业和信息化局，2024年9月）<a href="https://jcsqyfwpt.jcgov.gov.cn/uploads/3c8b4d86a547d89f2408e790d54c82c8/%e5%b7%a5%e4%bf%a1%e9%a2%86%e5%9f%9f%e6%83%a0%e4%bc%81%e6%94%bf%e7%ad%96%e6%b1%87%e7%bc%96%ef%bc%88%e6%94%b9%e5%88%a0%ef%bc%89.pdf" target="_blank" rel="noopener noreferrer">PDF 原文</a>。企业名称、项目内容、财务数据、金额与材料上传状态均为演示数据，不代表真实申报或官方预审结果。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 · 方案说明
+         ================================================================= -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">输入、边界、失败处理，<br><span class="ap-highlight">这些规则都写在这里。</span></h2>
+            <p>输入输出、资料来源、能力边界、失败处理与人工确认，按一份正式申报表的要求来定。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>申报项目／批次</strong>：选择的项目、批次，或直接用自然语言描述想申报的方向。</li>
+              <li><strong>企业基础画像</strong>：企业名称、统一社会信用代码、注册地区、行业、规模、成立年限、资质等；由平台已有信息直接反显，可调整。</li>
+              <li><strong>本次申报信息</strong>：项目名称、建设内容、投资额、起止时间、预期成效、联系人等。</li>
+              <li><strong>申报材料</strong>：营业执照、财务报表、项目备案文件、合同发票、信用证明等。</li>
+              <li><strong>系统输入</strong>：申报指南、表单模板、材料要求、评审或验收要点、申报截止时间。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>申报准备度结论</strong>：可以准备申报／暂不满足／需补充材料／已过申报期。</li>
+              <li><strong>申报事项清单</strong>：需要填哪些表、哪些字段、哪些附件，已具备／缺失／待确认。</li>
+              <li><strong>申报表预填草稿</strong>：从企业画像和材料中抽取字段，生成可编辑草稿。</li>
+              <li><strong>资格自查与材料预审</strong>：逐项对照条件，检查缺件、过期、格式、金额和时间一致性。</li>
+              <li><strong>修改建议</strong>：每个问题对应申报指南或表单要求，说明补什么、改哪里。</li>
+              <li><strong>申报信息</strong>：主管部门、申报入口、截止时间、联系人。</li>
+              <li><strong>不确定项与风险提示</strong>：哪些需企业确认、哪些需转平台专员。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与资料来源</h3></div>
+            </div>
+            <p>所有预填字段必须能追溯到企业提供的信息或上传材料；没有依据的数字和成果不自动补写。只使用当前企业本次申报的数据，不读取其他企业的申报材料。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>申报指南与表样</strong><small>材料要求、评审／验收要点</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>企业画像与本次申报</strong><small>平台已有信息、本次填写</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本次上传材料</strong><small>证照、财务、备案、合同发票</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>政策解读与历史申报</strong><small>画像、适用政策；仅限本企业</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>只做<strong>申报准备和预审参考</strong>，不代表官方受理或审核通过，不保证立项、通过或拿到资金。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>读取申报指南，拆成字段、材料和时间节点</li>
+                <li>从企业上传材料中抽取信息，预填申报表草稿</li>
+                <li>把企业情况与申报条件逐项对照</li>
+                <li>做缺件、错件、格式、过期、金额和时间一致性预审</li>
+                <li>生成项目简介、建设内容、预期成效等文字草稿</li>
+                <li>信息缺失或冲突时先追问，标注依据与修改建议</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>编造企业名称、财务数据、资质、项目成果或投资凭证</li>
+                <li>伪造、代签、代盖章或生成虚假附件</li>
+                <li>擅自修改企业上传的原始材料</li>
+                <li>代替企业自动提交，或操作官方申报系统提交</li>
+                <li>保证通过、立项、拿钱或审核通过</li>
+                <li>替代主管部门或评审专家作最终资格审查</li>
+                <li>使用其他企业的申报材料或未授权数据</li>
+                <li>给出超出申报指导范围的法律、税务等专业结论</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>没有依据或置信度不足时：不写进正式字段，标为「待确认」；关键条件无法判断时转平台项目专员。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">暂无匹配申报项目</strong><span role="cell">说明未找到对应批次或申报入口，建议回到政策解读或转人工。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">企业信息缺失</strong><span role="cell">只追问当前申报必需的信息，不自动猜测。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">材料无法识别／上传失败</strong><span role="cell">提示重新上传对应格式，或在表单中手动填写。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">不同材料数据不一致</strong><span role="cell">并排保留原文，标出冲突字段，由企业确认以哪份为准。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">缺少必需材料</strong><span role="cell">明确列为缺件，不能生成“可提交”结论。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">使用了旧版表格或指南</strong><span role="cell">提示当前适用版本，切换到最新模板并列出变更项。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">申报已截止</strong><span role="cell">标记当前批次已关闭，不继续生成可提交草稿。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">问题超出范围</strong><span role="cell">说明不提供法律、税务结论，建议转主管部门或拨打 12345。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">模型超时／异常</strong><span role="cell">保留已填信息和上传状态，支持重试或转人工。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>企业用户</span><p>确认预填字段、项目描述、财务数据与全部附件；<strong>最终申报由企业本人在官方入口确认提交</strong>。</p></li>
+              <li><span>平台专员</span><p>维护申报指南与模板版本，处理边界判断、材料争议和转人工问题，抽检高风险预审结果。</p></li>
+              <li><span>AI 定位</span><p>只生成<strong>申报草稿和预审建议</strong>，不是官方受理结果。</p></li>
+              <li><span>提交动作</span><p>AI 不自动提交，不把草稿直接写入官方系统；企业点击「去申报」后自行确认提交。</p></li>
+              <li><span>修改记录</span><p>每次重新预审保留当前版本即可，是否留痕按系统要求确定。</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>方案设计与内部验证阶段，重点看两头：企业准备申报更省时间，补正和重复沟通更少。</p>
+          </div>
+          <div class="pr-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>企业备材与填表平均耗时</h4>
+              <p>企业信息直接带入，申报表先出草稿，不用从头填。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>材料退回补正率</h4>
+              <p>缺件、格式和金额冲突在预审阶段先暴露出来。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>首次提交材料完整率</h4>
+              <p>提交前逐项对照清单，缺什么、改哪里一眼能看到。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>平台重复咨询与人工预审工时</h4>
+              <p>高频问题先由助手答，人工聚焦复杂判断和争议。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+              <span class="ap-metric-arrow pa-metric-arrow--up" aria-hidden="true">↑</span>
+              <h4>政策解读到完成申报转化率</h4>
+              <p>从“看懂政策”继续走到“备齐材料、提交申报”。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 项目申报助手</small></span>
+      </a>
+      <p>交互 Demo 使用公开指南快照与示例申报数据，不代表真实申报或官方预审结果。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <div class="oa-toast" id="pr-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/project-assistant.js"></script>
+</body>
+</html>

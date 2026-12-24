@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周报助手｜AI业务实践｜赵玮</title>
+  <meta name="description" content="周报助手：嵌入公司内部自研 OA，自动读取本周日报，生成有成果、有计划、有提醒的周报建议稿，由员工确认后提交。">
+  <meta name="author" content="赵玮">
+  <meta name="theme-color" content="#102621">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/assistant.css">
+</head>
+<body class="ap-page">
+  <a class="ap-skip" href="#main-content">跳到主要内容</a>
+
+  <svg class="ap-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h8M8 17h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  </svg>
+
+  <header class="ap-header">
+    <div class="ap-container ap-header-inner">
+      <a class="ap-brand" href="../index.html" aria-label="赵玮，返回简历首页">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践</small></span>
+      </a>
+      <nav class="ap-nav" aria-label="本页导航">
+        <a href="#overview">业务背景</a>
+        <a href="#workflow">使用流程</a>
+        <a href="#demo">交互 Demo</a>
+        <a href="#specs">方案说明</a>
+      </nav>
+      <a class="ap-back" href="../index.html#ai-tools">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        返回简历
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="ap-hero" aria-labelledby="ap-title">
+      <div class="ap-hero-grid-lines" aria-hidden="true"></div>
+      <div class="ap-hero-glow" aria-hidden="true"></div>
+      <div class="ap-container">
+        <nav class="ap-breadcrumb" aria-label="面包屑">
+          <a href="../index.html">赵玮</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#ai-tools">AI业务实践</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">周报助手</span>
+        </nav>
+
+        <div class="ap-hero-layout">
+          <div class="ap-hero-copy">
+            <div class="ap-status-row">
+              <span class="ap-live"><i aria-hidden="true"></i>已实际上线</span>
+              <span class="ap-context-pill">公司内部自研 OA</span>
+            </div>
+            <h1 id="ap-title">周报助手</h1>
+            <p class="ap-hero-lead">根据每天的日报生成周报信息，并对未完成和进行中的工作内容生成提醒，下周完成。</p>
+            <div class="ap-hero-actions">
+              <a class="ap-btn ap-btn--primary" href="#demo">
+                体验交互 Demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a class="ap-btn ap-btn--ghost" href="#specs">查看方案说明</a>
+            </div>
+            <dl class="ap-facts">
+              <div><dt>目标用户</dt><dd>公司内部 OA 员工用户</dd></div>
+              <div><dt>对应项目 / 模块</dt><dd>自定义 OA · 周报</dd></div>
+              <div><dt>方案状态</dt><dd>已实际上线</dd></div>
+              <div><dt>核心确认人</dt><dd>当前员工本人</dd></div>
+            </dl>
+          </div>
+
+          <aside class="ap-hero-board" aria-label="周报助手示意">
+            <div class="ap-board-top">
+              <span>WEEKLY REPORT ASSISTANT</span>
+              <span class="ap-board-state"><i aria-hidden="true"></i>ONLINE</span>
+            </div>
+            <div class="ap-board-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+            </div>
+            <p class="ap-board-kicker">FROM DAILY TO WEEKLY</p>
+            <h2>日报进，周报出。</h2>
+            <p class="ap-board-desc">把零散的日报记录，整理成有成果、有计划、有提醒的周报建议稿。</p>
+            <div class="ap-board-flow" aria-label="本周日报，生成周报建议稿，员工本人确认">
+              <span>本周日报</span>
+              <i aria-hidden="true">→</i>
+              <span>周报建议稿</span>
+              <i aria-hidden="true">→</i>
+              <span>本人确认</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 · 业务背景
+         ================================================================= -->
+    <section class="ap-section ap-overview" id="overview" aria-labelledby="overview-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">01</span>
+            <span>业务背景</span>
+            <span class="ap-en">CONTEXT &amp; PROBLEM</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="overview-title">周报，不该只是把日报<br><span class="ap-highlight">再复制一遍。</span></h2>
+            <p>周报助手嵌入公司内部自研 OA 的周报填写环节：自动读取本周日报，提炼成果、梳理计划、生成提醒，让员工少做重复搬运，也让管理者更快看到有效信息。</p>
+          </div>
+        </header>
+
+        <div class="ap-problem-grid">
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag">员工侧</span>
+            <h3>重复搬运，浪费时间</h3>
+            <p>填周报时只是把一周的日报复制过来，同样的话写两遍，周报成了额外负担。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--blue">管理者侧</span>
+            <h3>只有流水账，重点不突出</h3>
+            <p>过程描述堆在一起，缺少成果归纳、下周重点和风险提示，领导很难快速获取有用信息。</p>
+          </article>
+          <article class="ap-problem-card">
+            <span class="ap-problem-tag ap-problem-tag--pink">跟进侧</span>
+            <h3>未完成事项容易断档</h3>
+            <p>没做完的工作没有自动进入下周计划，长时间卡住的事项缺少提醒，也不容易被及时协调。</p>
+          </article>
+        </div>
+
+        <div class="ap-value-bar">
+          <span class="ap-value-label">周报助手介入</span>
+          <div class="ap-value-flow">
+            <span>自动读取日报</span><i aria-hidden="true">→</i>
+            <span>提炼成果</span><i aria-hidden="true">→</i>
+            <span>归类下周计划</span><i aria-hidden="true">→</i>
+            <span>生成重点提醒</span><i aria-hidden="true">→</i>
+            <span>员工确认提交</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 · 使用流程
+         ================================================================= -->
+    <section class="ap-section ap-workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="ap-workflow-orb" aria-hidden="true"></div>
+      <div class="ap-container">
+        <header class="ap-heading ap-heading--dark">
+          <div class="ap-eyebrow">
+            <span class="ap-index">02</span>
+            <span>使用流程</span>
+            <span class="ap-en">HOW IT WORKS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="workflow-title">从打开 OA，<br>到提交周报。</h2>
+            <p>周报助手在填写页右侧参与，把读取、整理、提醒做在前面；归类、微调和提交都由员工本人完成。</p>
+          </div>
+        </header>
+
+        <ol class="ap-step-grid">
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">01</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span></div>
+            <h3>新增周报</h3>
+            <p>员工进入周报列表页，点击右上角「新增周报」，进入周报填写页面。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">02</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span></div>
+            <h3>进入填写页</h3>
+            <p>页面上方是「本周工作内容」，下方是「下周工作计划」；右侧打开周报助手对话框。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">03</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span></div>
+            <h3>选择生成方式</h3>
+            <p>可直接点击「立即生成」，也可以先输入其他待沟通项、需协调项，再选择「补充后生成」。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">04</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span></div>
+            <h3>读取与回看</h3>
+            <p>自动读取本周本人日报、当前日期和项目信息；存在未完成事项时，回看上周或上上周周报。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">05</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span></div>
+            <h3>输出建议稿</h3>
+            <p>梳理本周完成事项，把未完成和进行中事项归入下周计划，输出重点提醒与需协调事项。</p>
+          </li>
+          <li class="ap-step-card">
+            <div class="ap-step-top"><span class="ap-step-no">06</span><span class="ap-step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div>
+            <h3>确认归类并提交</h3>
+            <p>员工点击按钮将 AI 建议稿同步归类到输入框，微调后本人提交；AI 输出始终是建议稿。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 · 交互 DEMO
+         ================================================================= -->
+    <section class="ap-section ap-demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">03</span>
+            <span>交互 Demo</span>
+            <span class="ap-en">INTERACTIVE DEMO</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="demo-title">试一试：从本周日报<br>生成一份周报建议稿。</h2>
+            <p>按线上真实使用路径模拟。使用示例数据演示「读取日报 → 生成建议稿 → 确认归类 → 微调提交」；不连接真实 OA 或模型，也不会保存数据。</p>
+          </div>
+        </header>
+
+        <div class="ap-demo-controls">
+          <div class="ap-demo-modes" role="group" aria-label="选择演示场景">
+            <span class="ap-demo-modes-label">演示场景</span>
+            <button class="ap-mode-btn is-active" type="button" data-scenario="normal" aria-pressed="true">有本周日报</button>
+            <button class="ap-mode-btn" type="button" data-scenario="empty" aria-pressed="false">模拟无日报</button>
+          </div>
+          <p class="ap-demo-disclaimer"><span class="ap-demo-dot" aria-hidden="true"></span>示例数据演示，操作不会保存到服务器</p>
+        </div>
+
+        <div class="oa-shell" id="weekly-demo">
+          <div class="oa-chrome">
+            <div class="oa-chrome-left">
+              <span class="oa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="oa-app-name">自定义 OA</span>
+              <span class="oa-chrome-sep" aria-hidden="true">/</span>
+              <span>周报</span>
+            </div>
+            <div class="oa-chrome-right">
+              <span class="oa-demo-live"><i aria-hidden="true"></i>演示环境</span>
+              <button class="oa-reset-btn" id="oa-reset-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                重置演示
+              </button>
+            </div>
+          </div>
+
+          <!-- OA · 周报列表 -->
+          <div class="oa-view oa-view--list" id="oa-list-view">
+            <div class="oa-list-head">
+              <div>
+                <p class="oa-overline">周报管理</p>
+                <h3>我的周报</h3>
+                <p class="oa-list-sub">查看历史周报，或发起本周的新增周报。</p>
+              </div>
+              <button class="oa-btn oa-btn--primary" id="oa-new-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                新增周报
+              </button>
+            </div>
+            <div class="oa-table" role="table" aria-label="历史周报示例列表">
+              <div class="oa-table-row oa-table-head" role="row">
+                <span role="columnheader">周报周期</span>
+                <span role="columnheader">提交时间</span>
+                <span role="columnheader">状态</span>
+                <span role="columnheader">下周重点摘要</span>
+              </div>
+              <div class="oa-table-row" role="row">
+                <span class="oa-period" role="cell">2026.12.07 — 2026.12.13</span>
+                <span role="cell">2026.12.13 18:42</span>
+                <span role="cell"><span class="oa-status oa-status--done">已提交</span></span>
+                <span class="oa-summary-cell" role="cell">完成数据大屏指标口径确认；推进企业大数据平台需求梳理。</span>
+              </div>
+              <div class="oa-table-row" role="row">
+                <span class="oa-period" role="cell">2026.11.30 — 2026.12.06</span>
+                <span role="cell">2026.12.06 18:15</span>
+                <span role="cell"><span class="oa-status oa-status--done">已提交</span></span>
+                <span class="oa-summary-cell" role="cell">与业务方确认数据大屏指标口径；整理政策检索优化需求。</span>
+              </div>
+            </div>
+            <p class="oa-list-tip">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              演示提示：点击右上角「新增周报」，体验本周周报的生成流程。
+            </p>
+          </div>
+
+          <!-- OA · 周报填写 -->
+          <div class="oa-view oa-view--editor" id="oa-editor-view" hidden>
+            <div class="oa-editor-top">
+              <button class="oa-back-btn" id="oa-back-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                周报列表
+              </button>
+              <div class="oa-editor-title">
+                <h3>新增周报</h3>
+                <span class="oa-week-pill">2026.12.14 — 2026.12.20</span>
+              </div>
+              <span class="oa-draft-status" id="oa-draft-status"><i aria-hidden="true"></i>草稿</span>
+            </div>
+
+            <div class="oa-workspace">
+              <section class="oa-form" aria-label="周报填写">
+                <div class="oa-form-head">
+                  <div>
+                    <span class="oa-panel-kicker">WEEKLY REPORT</span>
+                    <h4>周报填写</h4>
+                  </div>
+                  <p>提交前可继续编辑；AI 输出仅为建议稿。</p>
+                </div>
+
+                <div class="oa-sheet-block">
+                  <div class="oa-sheet-title-row">
+                    <div>
+                      <h5 id="oa-this-week-label">本周工作内容 <span class="oa-required" aria-hidden="true">*</span></h5>
+                      <p>按项目填写本周工作内容、完成情况与完成时间</p>
+                    </div>
+                    <button class="oa-add-row" id="oa-add-this-week" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                      添加一行
+                    </button>
+                  </div>
+                  <div class="oa-sheet-scroll" tabindex="0" aria-label="本周工作内容表格，可横向滚动">
+                    <div class="oa-sheet oa-sheet--this" role="table" aria-labelledby="oa-this-week-label">
+                      <div class="oa-sheet-row oa-sheet-head" role="row">
+                        <span role="columnheader">项目名称</span>
+                        <span role="columnheader">工作内容</span>
+                        <span role="columnheader">完成情况</span>
+                        <span role="columnheader">完成时间</span>
+                        <span role="columnheader">待沟通项</span>
+                      </div>
+                      <div id="oa-this-week-rows" role="rowgroup"></div>
+                    </div>
+                  </div>
+                  <div class="oa-field-meta"><span id="oa-this-week-count">0 条</span><span>请员工本人确认后提交</span></div>
+                </div>
+
+                <div class="oa-sheet-block">
+                  <div class="oa-sheet-title-row">
+                    <div>
+                      <h5 id="oa-next-week-label">下周工作计划 <span class="oa-required" aria-hidden="true">*</span></h5>
+                      <p>承接未完成与进行中事项，明确计划完成时间</p>
+                    </div>
+                    <button class="oa-add-row" id="oa-add-next-week" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                      添加一行
+                    </button>
+                  </div>
+                  <div class="oa-sheet-scroll" tabindex="0" aria-label="下周工作计划表格，可横向滚动">
+                    <div class="oa-sheet oa-sheet--next" role="table" aria-labelledby="oa-next-week-label">
+                      <div class="oa-sheet-row oa-sheet-head" role="row">
+                        <span role="columnheader">项目名称</span>
+                        <span role="columnheader">工作内容</span>
+                        <span role="columnheader">计划完成时间</span>
+                        <span role="columnheader">待沟通项</span>
+                        <span role="columnheader">备注</span>
+                      </div>
+                      <div id="oa-next-week-rows" role="rowgroup"></div>
+                    </div>
+                  </div>
+                  <div class="oa-field-meta"><span id="oa-next-week-count">0 条</span><span>可直接填写，也可使用右侧建议稿</span></div>
+                </div>
+
+                <div class="oa-submit-row">
+                  <p class="oa-submit-hint" id="oa-submit-hint">可直接手动填写，或使用右侧周报助手生成建议稿。</p>
+                  <button class="oa-btn oa-btn--primary" id="oa-submit-btn" type="button">提交周报</button>
+                </div>
+              </section>
+
+              <aside class="oa-assistant" aria-label="周报助手对话框">
+                <div class="oa-assistant-head">
+                  <div class="oa-assistant-id">
+                    <span class="oa-assistant-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+                    <div>
+                      <strong>周报助手</strong>
+                      <span class="oa-assistant-state"><i aria-hidden="true"></i><span id="oa-assistant-status">在线 · 已读取本周日报</span></span>
+                    </div>
+                  </div>
+                  <span class="oa-ai-chip">AI 建议稿</span>
+                </div>
+                <div class="oa-chat" id="oa-chat"></div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Demo success overlay -->
+          <div class="oa-success" id="oa-success" hidden>
+            <div class="oa-success-card" role="dialog" aria-modal="true" aria-labelledby="oa-success-title">
+              <span class="oa-success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <small>DEMO COMPLETE</small>
+              <h3 id="oa-success-title">周报已提交</h3>
+              <p>已模拟完成周报建议稿的同步、微调与提交。<br>本次为交互演示，不会保存或发送到真实 OA。</p>
+              <dl class="oa-success-facts">
+                <div><dt>周报周期</dt><dd>2026.12.14 — 2026.12.20</dd></div>
+                <div><dt>确认人</dt><dd>当前员工本人</dd></div>
+                <div><dt>AI 输出</dt><dd>仅作为建议稿</dd></div>
+              </dl>
+              <button class="oa-btn oa-btn--primary" id="oa-again-btn" type="button">再体验一次</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ap-demo-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p>演示中的项目名称与站点项目案例一一对应；周报内容、历史周报与提醒均为示例数据，仅用于展示交互流程。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 · 方案说明
+         ================================================================= -->
+    <section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+      <div class="ap-container">
+        <header class="ap-heading">
+          <div class="ap-eyebrow">
+            <span class="ap-index">04</span>
+            <span>方案说明</span>
+            <span class="ap-en">DESIGN &amp; GUARDRAILS</span>
+          </div>
+          <div class="ap-heading-grid">
+            <h2 id="specs-title">能做什么，不能做什么，<br><span class="ap-highlight">怎么兜底。</span></h2>
+            <p>从输入、上下文、模型边界到人工确认与效果指标，一套可以直接放进 OA 流程的边界设计。</p>
+          </div>
+        </header>
+
+        <div class="ap-io-grid">
+          <article class="ap-spec-card ap-spec-card--input">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><small>INPUT</small><h3>输入</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>自动读取</strong>：员工进入周报页面，侧边栏自动读取本周、本员工的日报信息。</li>
+              <li><strong>可选补充</strong>：员工可以输入其他待沟通项、需协调项。</li>
+              <li><strong>上下文输入</strong>：当前日期、项目信息，以及需要回看的历史周报。</li>
+            </ul>
+          </article>
+
+          <article class="ap-spec-card ap-spec-card--output">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+              <div><small>OUTPUT</small><h3>输出</h3></div>
+            </div>
+            <ul class="ap-detail-list">
+              <li><strong>本周完成事项</strong>：合并重复日记，提炼本周完成的工作与成果。</li>
+              <li><strong>未完成／进行中</strong>：归入「下周工作计划」，明确延续事项。</li>
+              <li><strong>下周重点提醒</strong>：突出需要优先推进的事项。</li>
+              <li><strong>需协调事项</strong>：长时间未完成的事项，升级为协调与提醒。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-context-card">
+          <div class="ap-context-copy">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <div><small>CONTEXT</small><h3>上下文与数据范围</h3></div>
+            </div>
+            <p>只读取当前员工本人、与本周周报相关的内容。项目名称与 OA 系统内项目信息一一对应；发现未完成事项时，再向前回看历史周报。</p>
+          </div>
+          <div class="ap-source-grid">
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>本周日报</strong><small>当前员工 · 本周</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>当前日期</strong><small>系统时间</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--on"></span><strong>项目信息</strong><small>与系统内项目对应</small></div>
+            <div class="ap-source-item"><span class="ap-source-status ap-source-status--conditional"></span><strong>上周 / 上上周周报</strong><small>仅存在未完成事项时回看</small></div>
+          </div>
+        </div>
+
+        <article class="ap-boundary-card">
+          <div class="ap-boundary-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>MODEL BOUNDARY</small><h3>模型边界</h3></div>
+            </div>
+            <p>AI 输出都是<strong>建议稿</strong>，不替代员工确认，也不替代管理判断。</p>
+          </div>
+          <div class="ap-boundary-grid">
+            <div class="ap-boundary-col ap-boundary-col--can">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>可以做</h4>
+              <ul>
+                <li>摘要、合并重复内容</li>
+                <li>按完成状态归类</li>
+                <li>提炼成果</li>
+                <li>生成下周提醒草稿</li>
+              </ul>
+            </div>
+            <div class="ap-boundary-col ap-boundary-col--cannot">
+              <h4><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>不可以做</h4>
+              <ul>
+                <li>编造未完成的工作成果</li>
+                <li>擅自修改日报、自动把任务标记为已完成</li>
+                <li>替领导评价员工绩效</li>
+                <li>代替本人提交，或向他人发送内容</li>
+              </ul>
+            </div>
+          </div>
+          <p class="ap-boundary-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>不依赖模型自评置信度做自动提交；无法明确归类或状态冲突的内容标为「待确认」，由员工自行选择。</p>
+        </article>
+
+        <div class="ap-detail-two-col">
+          <article class="ap-fallback-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <div><small>FALLBACK</small><h3>失败兜底</h3></div>
+            </div>
+            <div class="ap-fallback-table" role="table" aria-label="失败兜底策略">
+              <div class="ap-fallback-row ap-fallback-head" role="row"><span role="columnheader">异常情况</span><span role="columnheader">处理方式</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">本周无日报</strong><span role="cell">提示无法生成，提供手动填写或跳转日报入口。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">缺少部分日期</strong><span role="cell">显示日报覆盖天数及缺失日期，仅总结已有记录。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">同一事项状态冲突</strong><span role="cell">保留两种状态并标为「待确认」，不擅自判断完成。</span></div>
+              <div class="ap-fallback-row" role="row"><strong role="cell">内容无法归类</strong><span role="cell">保留原文，交由员工自行归类或处理。</span></div>
+            </div>
+          </article>
+
+          <article class="ap-human-card">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div><small>HUMAN IN THE LOOP</small><h3>人工确认</h3></div>
+            </div>
+            <ul class="ap-human-list">
+              <li><span>确认人</span><p><strong>当前员工本人</strong>，对周报内容负责。</p></li>
+              <li><span>输出定位</span><p>AI 生成的是<strong>建议稿</strong>，不是最终提交结果。</p></li>
+              <li><span>归类动作</span><p>员工自行点击<strong>同步按钮</strong>，将建议稿归类写入周报输入框。</p></li>
+              <li><span>编辑与提交</span><p>员工可微调后提交；<strong>修改等信息不留痕</strong>。</p></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ap-metrics-block" id="metrics">
+          <div class="ap-metrics-head">
+            <div class="ap-spec-card-head">
+              <span class="ap-spec-icon ap-spec-icon--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <div><small>OUTCOMES</small><h3>效果指标</h3></div>
+            </div>
+            <p>关注三个“变短”：员工填写负担、管理者阅读成本，以及未完成事项的闭环时间。</p>
+          </div>
+          <div class="ap-metric-grid">
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>员工周报填写时间</h4>
+              <p>从逐条复制日报，变为确认、微调一份结构化建议稿。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>领导阅读周报时间</h4>
+              <p>先看成果、下周计划和重点提醒，更快获取有效信息。</p>
+            </article>
+            <article class="ap-metric-card">
+              <span class="ap-metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+              <span class="ap-metric-arrow" aria-hidden="true">↓</span>
+              <h4>未完成事项完成时间</h4>
+              <p>未完成事项进入下周计划，长期未闭环的事项获得提醒与协调。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-container ap-footer-inner">
+      <a class="ap-brand ap-brand--footer" href="../index.html">
+        <span class="ap-brand-mark" aria-hidden="true">赵</span>
+        <span class="ap-brand-copy"><strong>赵玮</strong><small>AI业务实践 · 周报助手</small></span>
+      </a>
+      <p>交互 Demo 使用示例数据，不代表真实员工周报或内部系统界面。</p>
+      <a class="ap-back ap-back--footer" href="../index.html#ai-tools">返回 AI业务实践 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </div>
+  </footer>
+
+  <div class="oa-toast" id="oa-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="../assets/js/weekly-report.js"></script>
+</body>
+</html>
